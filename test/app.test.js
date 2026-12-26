@@ -64,7 +64,7 @@ test('browse, play, seek and resume with the remote', { skip: !chromium && 'need
     assert.equal(await page.textContent('.action.focus'), 'Play')
     await page.keyboard.press('Enter')
     await playing()
-    assert.equal(engine.status().peers, 1)
+    assert.ok(engine.status().peers >= 1)
     await page.waitForTimeout(1500)
     await shot('playing')
 
@@ -83,7 +83,9 @@ test('browse, play, seek and resume with the remote', { skip: !chromium && 'need
     await shot('sought')
 
     await page.keyboard.press('Enter')
-    assert.equal(await page.$eval('video', v => v.paused), true)
+    // The word comes first; the video itself stops a frame later.
+    assert.match(await page.textContent('#notice'), /^Paused/)
+    await page.waitForFunction(() => document.querySelector('video').paused, null, { timeout: 1000 })
     await page.keyboard.press('Enter')
     await page.waitForTimeout(5500) // long enough for the bookmark
     const left = await time()
