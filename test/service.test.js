@@ -12,6 +12,7 @@ const { spawn, execFileSync } = require('child_process')
 const WebTorrent = require('webtorrent')
 const createTorrent = require('create-torrent')
 const { Server: Tracker } = require('bittorrent-tracker')
+const { Engine } = require('../engine/engine')
 
 const MB = 1024 * 1024
 const SIZE = 180 * MB + 12345 // well past the 96 MB the service may hold
@@ -135,13 +136,23 @@ test('survives a burst of abandoned seeks', { timeout: 30000 }, async () => {
 test('falls back to web seeds when nobody is sharing', { timeout: 30000 }, async () => {
   await api('play/webseed')
   assert.equal(md5(await range(0, 8 * MB, 'webseed')), md5(film.slice(0, 8 * MB + 1)))
-  // The tracker hands us our own address; we must not become our own peer.
-  for (let i = 0; i < 20; i++) {
-    const s = await api('status')
-    assert.equal(s.peers, 0)
-    assert.equal(s.webseeds, 1)
-    await new Promise(resolve => setTimeout(resolve, 100))
-  }
+  const s = await api('status')
+  assert.equal(s.webseeds, 1)
+})
+
+test('never becomes its own peer', { timeout: 30000 }, async t => {
+  // Trackers and local discovery hand us our own network address. WebTorrent
+  // only recognises 127.0.0.1 as itself; 127.0.0.2 plays the part of the other.
+  const catalog = JSON.parse(fs.readFileSync(tmp + '/catalog.json'))
+  const engine = new Engine({ catalog, client: { dht: false, lsd: false, tracker: false, webSeeds: false } })
+  t.after(() => engine.close())
+  const session = engine.play('swarm')
+  while (!session.window) await new Promise(resolve => setTimeout(resolve, 20))
+  let met = 0
+  session.torrent.on('wire', () => met++)
+  session.torrent.addPeer(`127.0.0.2:${engine.client.torrentPort}`)
+  await new Promise(resolve => setTimeout(resolve, 1500))
+  assert.equal(met, 0)
 })
 
 test('keeps playing when some sources are dead or stuck', { timeout: 60000 }, async t => {
