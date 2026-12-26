@@ -1,4 +1,4 @@
-import { progress, clock } from './shared.js'
+import { progress, clock, afterPaint } from './shared.js'
 
 const mbps = bytes => (bytes * 8 / 1e6).toFixed(1)
 
@@ -14,6 +14,8 @@ export function createPlayer (el, engine, onclose) {
   let session = 0 // bumped on open and close, so late callbacks can tell they are stale
   let resumeAt = 0
   let target = null // where a run of skips will land, until it is committed
+  let paused = false // what the viewer asked for, which may run ahead of the video
+  let status = '' // what we are waiting for, if anything
   let seekTimer, hideTimer, poll, lastSave, misses
 
   function open (f, at) {
@@ -21,6 +23,7 @@ export function createPlayer (el, engine, onclose) {
     film = f
     resumeAt = at || 0
     target = null
+    paused = false
     misses = 0
     lastSave = 0
     el.hidden = false
@@ -30,29 +33,40 @@ export function createPlayer (el, engine, onclose) {
     say('Finding peers…')
     reveal()
     draw()
-    engine.play(f.id).then(s => {
+    afterPaint(() => {
       if (mine !== session) return
-      if (s.error) throw new Error(s.error)
-      video.src = engine.url(f.id)
-      const p = video.play()
-      if (p) p.catch(() => {}) // autoplay refusals; the error event covers the rest
-      poll = setInterval(refresh, 1000)
-    }).catch(err => { if (mine === session) fail(err.message) })
+      engine.play(f.id).then(s => {
+        if (mine !== session) return
+        if (s.error) throw new Error(s.error)
+        video.src = engine.url(f.id)
+        if (!paused) start()
+        poll = setInterval(refresh, 1000)
+      }).catch(err => { if (mine === session) fail(err.message) })
+    })
+  }
+
+  function start () {
+    const p = video.play()
+    if (p) p.catch(() => {}) // refusals and interruptions; the error event covers the rest
   }
 
   function close () {
-    session++
+    const mine = ++session
     remember()
     clearInterval(poll)
     clearTimeout(seekTimer)
     clearTimeout(hideTimer)
     film = null
-    video.pause()
-    video.removeAttribute('src')
-    video.load()
-    engine.stop()
     el.hidden = true
     onclose()
+    // Tearing down a video pipeline can block for a while, so leave first.
+    afterPaint(() => {
+      if (mine !== session) return // already playing something else
+      video.pause()
+      video.removeAttribute('src')
+      video.load()
+      engine.stop()
+    })
   }
 
   function fail (message) {
@@ -60,7 +74,10 @@ export function createPlayer (el, engine, onclose) {
     say(message + '\nPress Back to choose something else.')
   }
 
-  const say = text => { notice.textContent = text; notice.style.whiteSpace = 'pre-line' }
+  function say (text) {
+    status = text
+    notice.textContent = [paused ? 'Paused' : '', text].filter(Boolean).join('\n')
+  }
   const duration = () => video.duration || (film ? film.seconds : 0)
   const position = () => target !== null ? target : (video.readyState ? video.currentTime : resumeAt)
 
@@ -72,7 +89,7 @@ export function createPlayer (el, engine, onclose) {
   function reveal () {
     el.classList.add('show')
     clearTimeout(hideTimer)
-    hideTimer = setTimeout(() => { if (!video.paused && target === null && !notice.textContent) el.classList.remove('show') }, 4000)
+    hideTimer = setTimeout(() => { if (!paused && target === null && !status) el.classList.remove('show') }, 4000)
   }
 
   function draw () {
@@ -149,19 +166,35 @@ export function createPlayer (el, engine, onclose) {
   // Skips accumulate and commit once, so holding the key does not make the
   // engine chase a dozen positions.
   function skip (seconds) {
-    if (!video.readyState) return
-    target = Math.min(duration() - 5, Math.max(0, position() + seconds))
-    clearTimeout(seekTimer)
-    seekTimer = setTimeout(commit, 500)
+    const to = Math.min(duration() - 5, Math.max(0, position() + seconds))
+    if (!video.readyState) resumeAt = to // not loaded yet: begin there instead
+    else {
+      target = to
+      clearTimeout(seekTimer)
+      seekTimer = setTimeout(commit, 500)
+    }
     reveal()
     draw()
   }
-  function commit () { video.currentTime = target; target = null; reveal() }
+  function commit () {
+    const mine = session
+    reveal()
+    afterPaint(() => {
+      if (mine !== session || target === null) return
+      video.currentTime = target
+      target = null
+    })
+  }
 
   function toggle (play) {
-    if (play === undefined) play = video.paused
-    if (play) { const p = video.play(); if (p) p.catch(() => {}) } else video.pause()
+    paused = play === undefined ? !paused : !play
+    say(status)
     reveal()
+    afterPaint(() => {
+      if (!film || !video.getAttribute('src')) return
+      if (paused) video.pause()
+      else start()
+    })
   }
 
   function key (k) {
@@ -186,17 +219,14 @@ export function createPlayer (el, engine, onclose) {
   video.addEventListener('playing', () => { say(''); reveal() })
   video.addEventListener('waiting', () => { say('Buffering…'); reveal() })
   video.addEventListener('canplay', () => say(''))
-  video.addEventListener('pause', () => { if (film) reveal() })
   video.addEventListener('ended', () => { if (film) close() })
   video.addEventListener('error', () => { if (film && video.getAttribute('src')) fail('This film could not be played.') })
-  document.addEventListener('visibilitychange', () => { if (document.hidden && film) { remember(); video.pause() } })
+  document.addEventListener('visibilitychange', () => { if (document.hidden && film) { remember(); toggle(false) } })
 
   el.addEventListener('mousemove', e => { if (e.movementX || e.movementY) reveal() })
   video.addEventListener('click', () => toggle())
   scrub.addEventListener('click', e => {
-    if (!video.readyState) return
-    video.currentTime = Math.min(1, Math.max(0, (e.clientX - 96) / width)) * duration()
-    reveal()
+    skip(Math.min(1, Math.max(0, (e.clientX - 96) / width)) * duration() - position())
   })
 
   return { open, key }

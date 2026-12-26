@@ -14,7 +14,7 @@ const { Server: Tracker } = require('bittorrent-tracker')
 const { Engine } = require('../engine/engine')
 
 let chromium
-try { chromium = require('playwright').chromium; execFileSync('ffmpeg', ['-version']) } catch (err) {}
+try { chromium = require('playwright').chromium; execFileSync('ffmpeg', ['-version']) } catch (err) { if (process.env.CI) throw err }
 
 test('browse, play, seek and resume with the remote', { skip: !chromium && 'needs playwright and ffmpeg', timeout: 90000 }, async () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'lgpopcorn-ui-'))

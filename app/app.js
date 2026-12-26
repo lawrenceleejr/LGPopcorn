@@ -1,7 +1,7 @@
 import catalog from '../catalog/catalog.json'
 import { connect } from './engine.js'
 import { createPlayer } from './player.js'
-import { KEY, progress, clock } from './shared.js'
+import { KEY, progress, clock, afterPaint } from './shared.js'
 
 const $ = s => document.querySelector(s)
 const films = new Map(catalog.films.map(f => [f.id, f]))
@@ -16,11 +16,17 @@ let view = 'home' // home | detail | player
 let action = 0
 let backdropTimer
 let current = null
+let focused = null
+let artTimer
 
-const player = createPlayer($('#player'), connect(), () => { show('detail'); renderShelves(); paint() })
+const player = createPlayer($('#player'), connect(), () => {
+  show('detail')
+  afterPaint(() => { renderShelves(); paint() }) // Continue Watching has changed
+})
+
 
 function renderShelves () {
-  const film = current
+  const showing = current
   const rowName = shelves[row] && shelves[row].name
   const columns = new Map(shelves.map(s => [s.name, s.col]))
   const unfinished = progress.recent().filter(id => films.has(id))
@@ -28,6 +34,7 @@ function renderShelves () {
     .concat(catalog.shelves.filter(s => s.films.length))
     .map(s => Object.assign({}, s, { col: columns.get(s.name) || 0 }))
   shelvesEl.textContent = ''
+  focused = null
   shelves.forEach((shelf, r) => {
     const el = document.createElement('section')
     el.className = 'shelf'
@@ -37,15 +44,13 @@ function renderShelves () {
     strip.className = 'row'
     shelf.posters = shelf.films.map((id, c) => {
       const b = document.createElement('button')
-      b.className = 'poster'
+      const film = films.get(id)
+      b.className = film.photo ? 'poster photo' : 'poster'
       b.tabIndex = -1
-      b.setAttribute('aria-label', films.get(id).title)
-      b.style.backgroundImage = `url(posters/${id}.jpg)`
-      if (films.get(id).photo) {
-        const name = document.createElement('span')
-        name.textContent = films.get(id).title
-        b.appendChild(name)
-      }
+      // The title is there from the first frame; art covers it when it arrives.
+      const name = document.createElement('span')
+      name.textContent = film.title
+      b.appendChild(name)
       const at = progress.fraction(id)
       if (at) {
         const bar = document.createElement('i')
@@ -68,15 +73,20 @@ function renderShelves () {
   const same = shelves.findIndex(s => s.name === rowName)
   row = Math.max(0, same)
   // Keep the film we were on, even if finishing it reordered its shelf.
-  if (film && shelves[row].films.includes(film.id)) shelves[row].col = shelves[row].films.indexOf(film.id)
+  if (showing && shelves[row].films.includes(showing.id)) shelves[row].col = shelves[row].films.indexOf(showing.id)
 }
 
 /** Reflect the focus in the DOM. `still` leaves scrolling alone, for the pointer. */
 function paint (still) {
+  const poster = shelves[row].posters[shelves[row].col]
+  if (poster !== focused) {
+    if (focused) focused.classList.remove('focus')
+    poster.classList.add('focus')
+    focused = poster
+  }
   shelves.forEach((s, r) => {
     s.el.classList.toggle('focus', r === row)
     s.el.classList.toggle('past', r < row)
-    s.posters.forEach((p, c) => p.classList.toggle('focus', r === row && c === s.col))
   })
   const shelf = shelves[row]
   if (!still) {
@@ -86,6 +96,33 @@ function paint (still) {
     shelf.strip.style.transform = `translateX(${-260 * Math.min(max, Math.max(0, shelf.col - 3))}px)`
   }
   describe(films.get(shelf.films[shelf.col]))
+  clearTimeout(artTimer)
+  artTimer = setTimeout(loadArt, 60)
+}
+
+/** Fetch posters around the focus, a few at a time, never in a key handler. */
+function loadArt () {
+  const near = []
+  for (const r of [row, row + 1, row - 1, row + 2]) {
+    const s = shelves[r]
+    if (s) s.posters.forEach((el, c) => { if (!el.art && c >= s.col - 7 && c <= s.col + 9) near.push([el, s.films[c]]) })
+  }
+  near.slice(0, 4).forEach(([el, id]) => {
+    const img = el.art = new Image()
+    img.alt = ''
+    img.decoding = 'async' // decode off the main thread, before it is shown
+    img.onload = () => img.classList.add('ready')
+    img.src = `posters/${id}.jpg`
+    el.appendChild(img)
+  })
+  if (near.length > 4) artTimer = setTimeout(loadArt, 30)
+}
+
+/** Nothing further this way: nudge the focused thing so the press still shows. */
+function bump (el, dx, dy) {
+  if (!el.animate) return
+  const at = getComputedStyle(el).transform.replace('none', '')
+  el.animate([{ transform: `translate(${dx * 10}px, ${dy * 10}px) ${at}` }, { transform: at || 'none' }], { duration: 220, easing: 'ease-out' })
 }
 
 function describe (film) {
@@ -169,7 +206,13 @@ document.addEventListener('keydown', e => {
   if (view === 'player') return player.key(k)
   if (view === 'detail') {
     if (k === 'back') show('home')
-    else if (k === 'left' || k === 'right') { action = Math.min(actionsEl.children.length - 1, Math.max(0, action + (k === 'right' ? 1 : -1))); paintActions() } else if (k === 'ok') actionsEl.children[action].click()
+    else if (k === 'left' || k === 'right') {
+      const was = action
+      action = Math.min(actionsEl.children.length - 1, Math.max(0, action + (k === 'right' ? 1 : -1)))
+      paintActions()
+      if (action === was) bump(actionsEl.children[action], k === 'right' ? 1 : -1, 0)
+    } else if (k === 'up' || k === 'down') bump(actionsEl.children[action], 0, k === 'down' ? 1 : -1)
+    else if (k === 'ok') actionsEl.children[action].click()
     else if (k === 'play' || k === 'playpause') play(progress.get(current.id))
     return
   }
@@ -182,7 +225,9 @@ document.addEventListener('keydown', e => {
   else if (k === 'play' || k === 'playpause') return play(progress.get(current.id))
   else if (k === 'back') return exit()
   else return
+  const was = focused
   paint()
+  if (focused === was) bump(focused, k === 'left' ? -1 : k === 'right' ? 1 : 0, k === 'up' ? -1 : k === 'down' ? 1 : 0)
 })
 
 const minutes = s => s < 3600 ? `${Math.max(1, Math.round(s / 60))} min` : `${Math.floor(s / 3600)} h ${Math.floor(s % 3600 / 60)} min`

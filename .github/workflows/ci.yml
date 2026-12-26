@@ -1,0 +1,66 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # The TV service, streaming from a local swarm, on every Node LG ships.
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { tv: webOS 5 and 6, node: 8.12.0 }
+          - { tv: webOS 22, node: 12.21.0 }
+          - { tv: webOS 23, node: 12.22.2 }
+          - { tv: webOS 24, node: 16.19.1 }
+          - { tv: webOS 25, node: 16.20.2 }
+          - { tv: webOS 26, node: 20.12.2 }
+    name: engine (${{ matrix.tv }})
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Fetch the TV's Node
+        run: |
+          curl -fsS https://nodejs.org/dist/v${{ matrix.node }}/node-v${{ matrix.node }}-linux-x64.tar.xz | tar xJ -C "$RUNNER_TEMP"
+          echo "NODE_BIN=$RUNNER_TEMP/node-v${{ matrix.node }}-linux-x64/bin/node" >> "$GITHUB_ENV"
+      - run: node --test test/service.test.js
+
+  # The app in Chromium: does it work, and does it answer within 50 ms.
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: npm install --no-save playwright@1.63.0 && npx playwright install --with-deps chromium
+      - name: Every key press answered within 50 ms
+        run: node --test test/latency.test.js
+      - name: Browse, play, seek and resume
+        run: node --test test/app.test.js
+
+  package:
+    runs-on: ubuntu-latest
+    needs: [engine, app]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lgpopcorn-ipk
+          path: dist/*.ipk
+          if-no-files-found: error

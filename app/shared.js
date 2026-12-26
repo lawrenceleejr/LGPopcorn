@@ -28,3 +28,6 @@ export const clock = s => {
   const m = Math.floor(s % 3600 / 60)
   return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s % 60).padStart(2, '0')
 }
+
+/** Run work once the response to the current key press is on screen. */
+export const afterPaint = fn => requestAnimationFrame(() => setTimeout(fn, 0))
