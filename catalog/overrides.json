@@ -1,5 +1,8 @@
 {
   "big-buck-bunny": { "torrent": "https://webtorrent.io/torrents/big-buck-bunny.torrent", "page": "https://peach.blender.org/", "video": "https://webtorrent.io/torrents/Big%20Buck%20Bunny/Big%20Buck%20Bunny.mp4", "poster": "Big buck bunny poster big.jpg" },
   "sintel": { "torrent": "https://webtorrent.io/torrents/sintel.torrent", "page": "https://durian.blender.org/", "video": "https://webtorrent.io/torrents/Sintel/Sintel.mp4", "poster": "Sintel poster.jpg" },
-  "cosmos-laundromat": { "torrent": "https://webtorrent.io/torrents/cosmos-laundromat.torrent", "page": "https://gooseberry.blender.org/", "video": "https://webtorrent.io/torrents/Cosmos%20Laundromat/Cosmos%20Laundromat.mp4" }
+  "cosmos-laundromat": { "torrent": "https://webtorrent.io/torrents/cosmos-laundromat.torrent", "page": "https://gooseberry.blender.org/", "video": "https://webtorrent.io/torrents/Cosmos%20Laundromat/Cosmos%20Laundromat.mp4", "poster": "CosmosLaundromatPoster.jpg" },
+  "elephants-dream": { "archive": "ElephantsDream", "poster": "ElephantsDreamPoster.jpg" },
+  "tears-of-steel": { "archive": "Tears-of-Steel" },
+  "horror-express": { "poster": false }
 }

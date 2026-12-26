@@ -41,6 +41,11 @@ function renderShelves () {
       b.tabIndex = -1
       b.setAttribute('aria-label', films.get(id).title)
       b.style.backgroundImage = `url(posters/${id}.jpg)`
+      if (films.get(id).photo) {
+        const name = document.createElement('span')
+        name.textContent = films.get(id).title
+        b.appendChild(name)
+      }
       const at = progress.fraction(id)
       if (at) {
         const bar = document.createElement('i')

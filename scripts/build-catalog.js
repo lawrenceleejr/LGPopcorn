@@ -47,7 +47,7 @@ async function get (url, type = 'json', headers = {}) {
         fs.writeFileSync(file, Buffer.from(await res.arrayBuffer()))
         break
       } catch (err) {
-        if (attempt >= 4 || err.status === 404) throw err
+        if (attempt >= 3 || err.status === 404) throw err
         await sleep(1500 * 2 ** attempt)
       }
     }
@@ -99,7 +99,8 @@ async function wikidata (films) {
       const file = url => decodeURIComponent(url.split('/').pop())
       facts[f.id] = {
         archive: pick('ia'),
-        poster: [...pick('poster'), ...pick('img')].map(file)[0],
+        poster: pick('poster').map(file)[0],
+        photo: pick('img').map(file)[0],
         minutes: Math.max(0, ...pick('dur').map(Number))
       }
     }
@@ -175,7 +176,7 @@ async function probe (url) {
 let line = Promise.resolve()
 const wikimedia = (url, type) => {
   const job = line.then(() => get(url, type))
-  line = job.catch(() => {}).then(() => sleep(400))
+  line = job.catch(() => {}).then(() => sleep(1200))
   return job
 }
 
@@ -218,6 +219,13 @@ async function tmdb (film) {
   }
 }
 
+/** Crop filter removing black bars burnt into the picture, or nothing. */
+async function bars (url, at) {
+  const log = await new Promise(resolve => execFile('ffmpeg', ['-hide_banner', '-ss', String(at), '-i', url, '-vf', 'cropdetect=30:2:0', '-frames:v', '60', '-f', 'null', '-'], { timeout: 60000 }, (err, out, stderr) => resolve(stderr)))
+  const crops = log.match(/crop=\d+:\d+:\d+:\d+/g)
+  return crops ? crops.pop() + ',' : ''
+}
+
 async function build (film, facts) {
   const o = overrides[film.id] || {}
   try {
@@ -230,25 +238,35 @@ async function build (film, facts) {
     if (!src) throw new Error('no usable upload found')
 
     const extra = await tmdb(film)
-    const posterFile = o.poster || facts.poster
-    if (!posterFile && !(extra && extra.poster)) throw new Error('no poster')
-    const art = extra && extra.poster ? { url: extra.poster, page: extra.page, license: 'TMDB' } : await commons(posterFile)
-    const tmp = path.join(CACHE, film.id + '.img')
-    fs.writeFileSync(tmp, await (art.license === 'TMDB' ? get : wikimedia)(art.url, 'buffer'))
-    await run('ffmpeg', ['-v', 'error', '-y', '-i', tmp, '-vf', 'scale=400:600:force_original_aspect_ratio=increase,crop=400:600', '-frames:v', '1', '-q:v', '4', `${OUT}/posters/${film.id}.jpg`])
-
     const at = o.still || Math.round(src.seconds * 0.35)
     const stillOut = `${OUT}/stills/${film.id}.jpg`
-    const mark = path.join(CACHE, `${film.id}.${at}.still`)
+    const mark = path.join(CACHE, `${film.id}.${at}.v2.still`)
     if (extra && extra.backdrop) {
       fs.writeFileSync(stillOut, await get(extra.backdrop, 'buffer'))
       fs.rmSync(mark, { force: true })
     } else if (FRESH || !fs.existsSync(mark) || !fs.existsSync(stillOut)) {
       await run('ffmpeg', ['-v', 'error', '-y', '-ss', String(at), '-i', src.still, '-vf',
-        'thumbnail=60,crop=iw*0.94:ih*0.94,scale=1280:720:force_original_aspect_ratio=increase:flags=lanczos,crop=1280:720:(iw-1280)/2:(ih-720)/3',
+        await bars(src.still, at) + 'thumbnail=60,crop=iw*0.94:ih*0.94,scale=1280:720:force_original_aspect_ratio=increase:flags=lanczos,crop=1280:720:(iw-1280)/2:(ih-720)/3',
         '-frames:v', '1', '-q:v', '5', stillOut])
       fs.writeFileSync(mark, '')
     }
+
+    // Best art first: TMDB, then a Commons poster, a Commons photo, our own still.
+    const image = path.join(CACHE, film.id + '.img')
+    const file = o.poster === false ? null : o.poster || facts.poster || facts.photo
+    let art = { page: src.page, still: true }
+    try {
+      if (extra && extra.poster) {
+        fs.writeFileSync(image, await get(extra.poster, 'buffer'))
+        art = { page: extra.page, license: 'TMDB' }
+      } else if (file) {
+        const found = await commons(file)
+        fs.writeFileSync(image, await wikimedia(found.url, 'buffer'))
+        art = found
+      }
+    } catch (err) { console.error(`\n${film.title}: using a still, as the poster failed (${err.message.slice(0, 40)})`) }
+    await run('ffmpeg', ['-v', 'error', '-y', '-i', art.still ? stillOut : image, '-vf', 'scale=400:600:force_original_aspect_ratio=increase,crop=400:600', '-frames:v', '1', '-q:v', '4', `${OUT}/posters/${film.id}.jpg`])
+    const titled = art.license === 'TMDB' || (!art.still && (o.poster || facts.poster))
 
     return {
       ...film,
@@ -261,6 +279,7 @@ async function build (film, facts) {
       page: src.page,
       cast: extra ? extra.cast : undefined,
       rating: extra ? extra.rating : undefined,
+      photo: titled ? undefined : true, // no title on it, so the app adds one
       art: { page: art.page, license: art.license, author: art.author }
     }
   } catch (err) {

@@ -43,6 +43,7 @@ button { font: inherit; color: inherit; background: none; border: 0; outline: 0;
   box-shadow: 0 0 0 4px var(--ink), 0 30px 56px rgba(0, 0, 0, .7); background: linear-gradient(155deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, 0) 42%) }
 .poster.focus { transform: scale(1.1); z-index: 2 }
 .poster.focus::before { opacity: 1 }
+.poster span { position: absolute; left: 0; right: 0; bottom: 0; padding: 90px 16px 32px; border-radius: 0 0 12px 12px; background: linear-gradient(0deg, rgba(12, 13, 18, .92), rgba(12, 13, 18, 0)); white-space: normal; text-align: left; font-size: 28px; font-weight: 800; line-height: 1.05; letter-spacing: -.01em }
 .poster i { position: absolute; left: 14px; bottom: 14px; height: 6px; border-radius: 3px; background: var(--butter) }
 
 #player, #player video { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px }
