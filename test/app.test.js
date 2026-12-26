@@ -50,16 +50,16 @@ test('browse, play, seek and resume with the remote', { skip: !chromium && 'need
     const errors = []
     page.on('pageerror', e => errors.push(e.message))
     await page.goto(`http://127.0.0.1:${port}/`)
-    const title = () => page.textContent('#hero h1')
+    const titled = t => page.waitForFunction(t => document.querySelector('#hero h1').textContent === t, t, { timeout: 2000 })
     const time = () => page.$eval('video', v => v.currentTime)
     const playing = () => page.waitForFunction(() => { const v = document.querySelector('video'); return v.readyState >= 3 && !v.paused && v.currentTime > 0 && !v.seeking }, null, { timeout: 15000 })
     const shot = name => process.env.SHOTS ? page.screenshot({ path: `${process.env.SHOTS}/${name}.png` }) : null
 
-    assert.equal(await title(), 'Film One')
+    await titled('Film One')
     await page.keyboard.press('ArrowRight')
-    assert.equal(await title(), 'Film Two')
+    await titled('Film Two')
     await page.keyboard.press('ArrowDown')
-    assert.equal(await title(), 'Film Three')
+    await titled('Film Three')
     await page.keyboard.press('Enter')
     assert.equal(await page.textContent('.action.focus'), 'Play')
     await page.keyboard.press('Enter')
@@ -97,7 +97,7 @@ test('browse, play, seek and resume with the remote', { skip: !chromium && 'need
     await page.keyboard.press('Escape')
     await page.keyboard.press('Escape')
     assert.equal(await page.textContent('.shelf h2'), 'Continue Watching')
-    assert.equal(await title(), 'Film Three')
+    await titled('Film Three')
     assert.deepEqual(errors, [])
   } finally {
     for (const f of cleanup) await f()

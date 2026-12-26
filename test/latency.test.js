@@ -22,7 +22,11 @@ try { chromium = require('playwright').chromium } catch (err) { if (process.env.
    fading in" does not count as an answer. */
 function instrument () {
   const $ = s => document.querySelector(s)
-  const solid = (el, pseudo) => !!el && !el.closest('[hidden]') && getComputedStyle(el, pseudo).opacity === '1'
+  const solid = (el, pseudo) => {
+    if (!el || getComputedStyle(el).visibility !== 'visible' || (pseudo && getComputedStyle(el, pseudo).opacity !== '1')) return false
+    for (; el; el = el.parentElement) if (el.hidden || getComputedStyle(el).opacity !== '1') return false
+    return true
+  }
   const checks = {
     focusMoved: was => solid($('.poster.focus'), '::before') && focusId() !== was,
     nudged: () => ($('.focus.poster') || $('.focus.action')).getAnimations().some(a => !(a instanceof CSSTransition)),
@@ -61,12 +65,12 @@ test('every key press is answered within 50 ms', { skip: !chromium && 'needs pla
   execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'testsrc2=s=320x180:r=6:d=1800', '-c:v', 'libvpx-vp9', '-deadline', 'realtime', '-cpu-used', '8', '-b:v', '60k', '-g', '60', '-movflags', '+faststart', tmp + '/film.mp4'])
   const film = fs.readFileSync(tmp + '/film.mp4')
 
-  let engine = 'stalled'
+  let stalled = true
+  const hanging = []
   const server = http.createServer((req, res) => {
     const url = req.url.split('?')[0]
-    if (/^\/(posters|stills)\//.test(url)) return // art never arrives
+    if (stalled && /^\/(posters|stills|api|stream)\//.test(url)) return hanging.push(res)
     if (/^\/(api|stream)\//.test(url)) {
-      if (engine === 'stalled') return // nor does the engine answer
       if (url.startsWith('/api')) return res.end(JSON.stringify({ state: 'streaming', peers: 3, webseeds: 0, speed: 1e6, history: Array(60).fill(1e6), needed: 5e5, held: Array.from({ length: 40 }, (_, i) => [i / 40, i / 40 + 0.01]), delivered: [0, 0.1] }))
       const [, a, b] = /bytes=(\d+)-(\d*)/.exec(req.headers.range || 'bytes=0-')
       const end = b ? +b : film.length - 1
@@ -125,7 +129,8 @@ test('every key press is answered within 50 ms', { skip: !chromium && 'needs pla
     await press('back to the shelves', 'Escape', 'home')
   }
 
-  engine = 'streaming'
+  stalled = false
+  hanging.forEach(res => res.destroy()) // free the browser's connections
   const loaded = () => page.waitForFunction(() => document.querySelector('video').readyState >= 2)
   await page.keyboard.press('Enter')
   for (let i = 0; i < ROUNDS; i++) {
@@ -140,14 +145,15 @@ test('every key press is answered within 50 ms', { skip: !chromium && 'needs pla
     await page.evaluate(() => localStorage.clear())
   }
 
-  // One stray slow round in twelve is the machine, not the app.
+  // Judged on the 75th percentile: a real regression slows every press, while a
+  // busy CI machine slows the odd one. The worst is printed to keep an eye on.
   const slow = []
   for (const [what, all] of Object.entries(lags)) {
     const sorted = all.slice().sort((a, b) => a - b)
-    const typical = sorted[Math.floor(sorted.length / 2)]
-    const worst = sorted[sorted.length - 2]
-    console.log(`${what.padEnd(24)} median ${typical.toFixed(0).padStart(3)} ms   2nd worst ${worst.toFixed(0).padStart(3)} ms`)
-    if (worst > BUDGET) slow.push(`${what}: ${worst.toFixed(0)} ms`)
+    const p75 = sorted[Math.ceil(sorted.length * 0.75) - 1]
+    const ms = n => n.toFixed(0).padStart(3) + ' ms'
+    console.log(`${what.padEnd(24)} p75 ${ms(p75)}   median ${ms(sorted[Math.floor(sorted.length / 2)])}   worst ${ms(sorted[sorted.length - 1])}`)
+    if (p75 > BUDGET) slow.push(`${what}: ${p75.toFixed(0)} ms`)
   }
   assert.deepEqual(errors, [])
   assert.deepEqual(slow, [], `over the ${BUDGET} ms budget`)

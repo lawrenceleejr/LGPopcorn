@@ -21,7 +21,10 @@ button { font: inherit; color: inherit; background: none; border: 0; outline: 0;
   linear-gradient(90deg, rgba(12, 13, 18, .9) 0, rgba(12, 13, 18, .62) 38%, rgba(12, 13, 18, 0) 72%),
   linear-gradient(0deg, #0c0d12 14%, rgba(12, 13, 18, .82) 38%, rgba(12, 13, 18, 0) 70%) }
 
-#hero { position: absolute; left: var(--edge); top: 96px; width: 1000px; height: 440px; transition: transform .45s var(--ease) }
+/* Behind the player these stay laid out, so coming back is instant. */
+.away { visibility: hidden; pointer-events: none }
+
+#hero { contain: layout style; position: absolute; left: var(--edge); top: 96px; width: 1000px; height: 440px; transition: transform .45s var(--ease) }
 #hero h1 { font-weight: 800; font-size: 84px; line-height: 1; letter-spacing: -.025em; max-height: 252px; overflow: hidden; padding-bottom: 8px }
 #hero h1.long { font-size: 64px }
 #hero .meta { margin-top: 18px; color: var(--dim); font-weight: 600 }
@@ -35,14 +38,15 @@ button { font: inherit; color: inherit; background: none; border: 0; outline: 0;
 .action { height: 72px; padding: 0 40px; margin-right: 24px; border-radius: 36px; font-weight: 600; font-size: 30px; background: rgba(244, 239, 228, .16); transition: transform .25s var(--ease) }
 .action.focus { background: var(--ink); color: var(--night); transform: scale(1.07) }
 
-#shelves { position: absolute; top: 566px; left: 0; width: 1920px; transition: transform .45s var(--ease), opacity .3s }
-.detail #shelves { opacity: 0; pointer-events: none }
-.shelf { height: 452px; transition: opacity .3s }
-.shelf.past { opacity: 0 }
+#shelves { will-change: transform; position: absolute; top: 566px; left: 0; width: 1920px; transition: transform .45s var(--ease) }
+.detail #shelves { transition: transform .45s var(--ease), opacity .3s; opacity: 0; pointer-events: none }
+.shelf { contain: layout style; height: 452px }
+.shelf.past { opacity: 0; transition: opacity .3s }
+.shelf.far { visibility: hidden }
 .shelf h2 { padding-left: var(--edge); font-size: 30px; font-weight: 600; color: var(--dim); height: 62px }
 .shelf.focus h2 { color: var(--ink) }
-.row { padding-left: var(--edge); white-space: nowrap; font-size: 0; transition: transform .45s var(--ease) }
-.poster { position: relative; width: 226px; height: 339px; margin-right: 34px; border-radius: 12px; background: #1c1e27; box-shadow: 0 8px 20px rgba(0, 0, 0, .4); transition: transform .3s var(--ease); vertical-align: top }
+.row { contain: layout style; will-change: transform; padding-left: var(--edge); white-space: nowrap; font-size: 0; transition: transform .45s var(--ease) }
+.poster { contain: layout style; position: relative; width: 226px; height: 339px; margin-right: 34px; border-radius: 12px; background: #1c1e27; box-shadow: 0 8px 20px rgba(0, 0, 0, .4); transition: transform .3s var(--ease); vertical-align: top }
 .poster::before { content: ""; z-index: 1; position: absolute; top: 0; left: 0; right: 0; bottom: 0; border-radius: 12px; opacity: 0; transition: opacity .3s;
   box-shadow: 0 0 0 4px var(--ink), 0 30px 56px rgba(0, 0, 0, .7); background: linear-gradient(155deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, 0) 42%) }
 .poster.focus { transform: scale(1.1); z-index: 2 }
@@ -54,7 +58,7 @@ button { font: inherit; color: inherit; background: none; border: 0; outline: 0;
 .poster i { position: absolute; z-index: 1; left: 14px; bottom: 14px; height: 6px; border-radius: 3px; background: var(--butter) }
 
 #player, #player video { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px }
-#player { background: #000 }
+#player { contain: strict; background: #000 }
 #notice { white-space: pre-line; position: absolute; top: 480px; left: 460px; width: 1000px; text-align: center; font-size: 34px; text-shadow: 0 2px 12px #000 }
 #controls { position: absolute; left: 0; bottom: 0; width: 1920px; height: 420px; padding: 150px var(--edge) 0; background: linear-gradient(0deg, rgba(0, 0, 0, .88), rgba(0, 0, 0, 0)); opacity: 0; transition: opacity .3s }
 #player.show #controls { opacity: 1; transition: none }

@@ -26,7 +26,7 @@ export function createPlayer (el, engine, onclose) {
     paused = false
     misses = 0
     lastSave = 0
-    el.hidden = false
+    el.classList.remove('away')
     el.querySelector('h2').textContent = f.title
     part('held').textContent = ''
     flow.style.visibility = 'hidden'
@@ -57,7 +57,7 @@ export function createPlayer (el, engine, onclose) {
     clearTimeout(seekTimer)
     clearTimeout(hideTimer)
     film = null
-    el.hidden = true
+    el.className = 'away'
     onclose()
     // Tearing down a video pipeline can block for a while, so leave first.
     afterPaint(() => {

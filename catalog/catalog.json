@@ -1,0 +1,1352 @@
+{
+ "built": "2026-12-26",
+ "shelves": [
+  {
+   "name": "Popular This Month",
+   "films": [
+    "elephants-dream",
+    "night-of-the-living-dead",
+    "tears-of-steel",
+    "carnival-of-souls",
+    "his-girl-friday",
+    "scarlet-street",
+    "house-on-haunted-hill",
+    "suddenly",
+    "detour",
+    "haxan",
+    "the-phantom-carriage",
+    "horror-express",
+    "the-little-shop-of-horrors",
+    "teenagers-from-outer-space"
+   ]
+  },
+  {
+   "name": "Noir & Suspense",
+   "films": [
+    "scarlet-street",
+    "suddenly",
+    "detour",
+    "the-hitch-hiker",
+    "kansas-city-confidential",
+    "the-stranger",
+    "quicksand",
+    "impact",
+    "charade",
+    "the-strange-love-of-martha-ivers",
+    "doa",
+    "too-late-for-tears"
+   ]
+  },
+  {
+   "name": "After Midnight",
+   "films": [
+    "night-of-the-living-dead",
+    "carnival-of-souls",
+    "house-on-haunted-hill",
+    "haxan",
+    "the-phantom-carriage",
+    "horror-express",
+    "the-little-shop-of-horrors",
+    "white-zombie",
+    "nosferatu",
+    "a-bucket-of-blood",
+    "the-cabinet-of-dr-caligari",
+    "the-brain-that-wouldnt-die",
+    "the-last-man-on-earth",
+    "the-phantom-of-the-opera",
+    "dementia-13"
+   ]
+  },
+  {
+   "name": "Comedy",
+   "films": [
+    "his-girl-friday",
+    "the-little-shop-of-horrors",
+    "my-man-godfrey",
+    "meet-john-doe",
+    "steamboat-bill-jr",
+    "royal-wedding",
+    "nothing-sacred",
+    "my-favorite-brunette",
+    "sherlock-jr",
+    "the-general",
+    "charade",
+    "a-bucket-of-blood",
+    "santa-claus-conquers-the-martians",
+    "safety-last",
+    "the-gold-rush"
+   ]
+  },
+  {
+   "name": "Science Fiction",
+   "films": [
+    "tears-of-steel",
+    "horror-express",
+    "teenagers-from-outer-space",
+    "the-phantom-planet",
+    "metropolis",
+    "santa-claus-conquers-the-martians",
+    "a-trip-to-the-moon",
+    "plan-9-from-outer-space",
+    "the-brain-that-wouldnt-die",
+    "the-last-man-on-earth",
+    "the-lost-world"
+   ]
+  },
+  {
+   "name": "The Silent Era",
+   "films": [
+    "haxan",
+    "the-phantom-carriage",
+    "steamboat-bill-jr",
+    "metropolis",
+    "nosferatu",
+    "man-with-a-movie-camera",
+    "sherlock-jr",
+    "the-general",
+    "the-cabinet-of-dr-caligari",
+    "a-trip-to-the-moon",
+    "the-phantom-of-the-opera",
+    "safety-last",
+    "battleship-potemkin",
+    "sunrise-a-song-of-two-humans",
+    "the-passion-of-joan-of-arc",
+    "the-lost-world",
+    "the-gold-rush"
+   ]
+  },
+  {
+   "name": "Open Movies",
+   "films": [
+    "elephants-dream",
+    "tears-of-steel",
+    "big-buck-bunny",
+    "sintel",
+    "cosmos-laundromat"
+   ]
+  }
+ ],
+ "films": [
+  {
+   "id": "elephants-dream",
+   "title": "Elephants Dream",
+   "year": 2006,
+   "director": "Bassam Kurdali",
+   "shelves": [
+    "open"
+   ],
+   "logline": "Two men wander a vast machine, and only one of them believes in it.",
+   "seconds": 654,
+   "height": 360,
+   "torrent": "https://archive.org/download/ElephantsDream/ElephantsDream_archive.torrent",
+   "file": "ElephantsDream/ed_1024.mp4",
+   "bytes": 67835590,
+   "popularity": 91795,
+   "page": "https://archive.org/details/ElephantsDream",
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:ElephantsDreamPoster.jpg",
+    "license": "CC BY 4.0",
+    "author": "Bassam Kurdali, Andy Goralczyk, and the Blender Foundation"
+   }
+  },
+  {
+   "id": "night-of-the-living-dead",
+   "title": "Night of the Living Dead",
+   "year": 1968,
+   "director": "George A. Romero",
+   "shelves": [
+    "horror"
+   ],
+   "logline": "Seven strangers barricade a farmhouse as the newly dead gather outside.",
+   "seconds": 5753,
+   "height": 1080,
+   "torrent": "https://archive.org/download/Night.Of.The.Living.Dead_1080p/Night.Of.The.Living.Dead_1080p_archive.torrent",
+   "file": "Night.Of.The.Living.Dead_1080p/NightOfTheLivingDead_PS3.mp4",
+   "bytes": 1862510336,
+   "popularity": 24986,
+   "page": "https://archive.org/details/Night.Of.The.Living.Dead_1080p",
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Night_Of_The_Living_Dead_(1968)_-_Poster.jpg",
+    "license": "Public domain",
+    "author": "Unknown authorUnknown author"
+   }
+  },
+  {
+   "id": "tears-of-steel",
+   "title": "Tears of Steel",
+   "year": 2012,
+   "director": "Ian Hubert",
+   "shelves": [
+    "open",
+    "scifi"
+   ],
+   "logline": "In a future Amsterdam, a team restages a breakup to stop the robots.",
+   "seconds": 734,
+   "height": 360,
+   "torrent": "https://archive.org/download/Tears-of-Steel/Tears-of-Steel_archive.torrent",
+   "file": "Tears-of-Steel/tears_of_steel_720p.mp4",
+   "bytes": 76435802,
+   "popularity": 20772,
+   "page": "https://archive.org/details/Tears-of-Steel",
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Tos-poster.png",
+    "license": "CC BY 3.0",
+    "author": "(CC) Blender Foundation | Project Mango"
+   }
+  },
+  {
+   "id": "carnival-of-souls",
+   "title": "Carnival of Souls",
+   "year": 1962,
+   "director": "Herk Harvey",
+   "shelves": [
+    "horror"
+   ],
+   "logline": "After a car crash, a church organist is drawn to an abandoned lakeside pavilion.",
+   "seconds": 4980,
+   "height": 480,
+   "torrent": "https://archive.org/download/CarnivalofSouls/CarnivalofSouls_archive.torrent",
+   "file": "CarnivalofSouls/CarnivalOfSouls.mp4",
+   "bytes": 518506661,
+   "popularity": 18149,
+   "page": "https://archive.org/details/CarnivalofSouls",
+   "photo": true,
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Carnival_of_Souls_(1962_pressbook_cover).jpg",
+    "license": "Public domain",
+    "author": "Illustration by F. Germain. Published by Herts-Lion International Corp."
+   }
+  },
+  {
+   "id": "his-girl-friday",
+   "title": "His Girl Friday",
+   "year": 1940,
+   "director": "Howard Hawks",
+   "shelves": [
+    "comedy"
+   ],
+   "logline": "An editor has one day to stop his best reporter, and ex-wife, from remarrying.",
+   "seconds": 5505,
+   "height": 480,
+   "torrent": "https://archive.org/download/his_girl_friday/his_girl_friday_archive.torrent",
+   "file": "his_girl_friday/his_girl_friday.mp4",
+   "bytes": 575274912,
+   "popularity": 17873,
+   "page": "https://archive.org/details/his_girl_friday",
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:His_Girl_Friday_(1940_poster).jpg",
+    "license": "Public domain",
+    "author": "\"Copyrighted by Columbia Pictures Corp, New York, N. Y. 1939\""
+   }
+  },
+  {
+   "id": "scarlet-street",
+   "title": "Scarlet Street",
+   "year": 1945,
+   "director": "Fritz Lang",
+   "shelves": [
+    "noir"
+   ],
+   "logline": "A meek cashier who paints on Sundays falls for a woman with a plan.",
+   "seconds": 6086,
+   "height": 480,
+   "torrent": "https://archive.org/download/ScarletStreet/ScarletStreet_archive.torrent",
+   "file": "ScarletStreet/Scarlet_Street.mp4",
+   "bytes": 633398173,
+   "popularity": 14689,
+   "page": "https://archive.org/details/ScarletStreet",
+   "photo": true,
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Scarlet_Street_(1945)_1.jpg",
+    "license": "Public domain",
+    "author": "film screenshot (Universal Pictures)"
+   }
+  },
+  {
+   "id": "house-on-haunted-hill",
+   "title": "House on Haunted Hill",
+   "year": 1959,
+   "director": "William Castle",
+   "shelves": [
+    "horror"
+   ],
+   "logline": "A millionaire offers ten thousand dollars to anyone who can last until morning.",
+   "seconds": 4483,
+   "height": 480,
+   "torrent": "https://archive.org/download/house_on_haunted_hill_ipod/house_on_haunted_hill_ipod_archive.torrent",
+   "file": "house_on_haunted_hill_ipod/house_on_haunted_hill.mp4",
+   "bytes": 843645455,
+   "popularity": 13962,
+   "page": "https://archive.org/details/house_on_haunted_hill_ipod",
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:House_on_Haunted_Hill.jpg",
+    "license": "Public domain",
+    "author": "Reynold Brown"
+   }
+  },
+  {
+   "id": "suddenly",
+   "title": "Suddenly",
+   "year": 1954,
+   "director": "Lewis Allen",
+   "shelves": [
+    "noir"
+   ],
+   "logline": "A hired gunman takes over a family's living room, which overlooks the station.",
+   "seconds": 4534,
+   "height": 480,
+   "torrent": "https://archive.org/download/suddenly/suddenly_archive.torrent",
+   "file": "suddenly/suddenly.mp4",
+   "bytes": 472229483,
+   "popularity": 11342,
+   "page": "https://archive.org/details/suddenly",
+   "photo": true,
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Sterling_Hayden_in_the_movie_%22Suddenly%22.jpg",
+    "license": "Public domain",
+    "author": "Lewis Allen (director), originally uploaded by Cratón"
+   }
+  },
+  {
+   "id": "detour",
+   "title": "Detour",
+   "year": 1945,
+   "director": "Edgar G. Ulmer",
+   "shelves": [
+    "noir"
+   ],
+   "logline": "A pianist hitchhikes west and makes one bad decision after another.",
+   "seconds": 4058,
+   "height": 480,
+   "torrent": "https://archive.org/download/Detour/Detour_archive.torrent",
+   "file": "Detour/Detour.mp4",
+   "bytes": 423770341,
+   "popularity": 10429,
+   "page": "https://archive.org/details/Detour",
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Detour_(poster).jpg",
+    "license": "Public domain",
+    "author": "Producers Releasing Corporation"
+   }
+  },
+  {
+   "id": "haxan",
+   "title": "Häxan",
+   "year": 1922,
+   "director": "Benjamin Christensen",
+   "shelves": [
+    "horror",
+    "silent"
+   ],
+   "logline": "Part lecture, part fever dream: a history of witchcraft and those who feared it.",
+   "seconds": 6293,
+   "height": 240,
+   "torrent": "https://archive.org/download/Haxan_tinted_and_subtitled/Haxan_tinted_and_subtitled_archive.torrent",
+   "file": "Haxan_tinted_and_subtitled/Haxan_512kb.mp4",
+   "bytes": 457147486,
+   "popularity": 10150,
+   "page": "https://archive.org/details/Haxan_tinted_and_subtitled",
+   "photo": true,
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Heksen_(2).tif",
+    "license": "CC0",
+    "author": "der er ingen kendt ophavsmand"
+   }
+  },
+  {
+   "id": "the-phantom-carriage",
+   "title": "The Phantom Carriage",
+   "year": 1921,
+   "director": "Victor Sjöström",
+   "shelves": [
+    "horror",
+    "silent"
+   ],
+   "logline": "The last soul to die on New Year's Eve must drive Death's cart for a year.",
+   "seconds": 6389,
+   "height": 360,
+   "torrent": "https://archive.org/download/ThePhantomCarriage/ThePhantomCarriage_archive.torrent",
+   "file": "ThePhantomCarriage/PhantomCarriage.mp4",
+   "bytes": 1436724757,
+   "popularity": 8619,
+   "page": "https://archive.org/details/ThePhantomCarriage",
+   "photo": true,
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Svennberg_och_Sj%C3%B6str%C3%B6m.jpg",
+    "license": "Public domain",
+    "author": "Unknown authorUnknown author"
+   }
+  },
+  {
+   "id": "horror-express",
+   "title": "Horror Express",
+   "year": 1972,
+   "director": "Eugenio Martín",
+   "shelves": [
+    "horror",
+    "scifi"
+   ],
+   "logline": "Something in a crate has thawed out aboard the Trans-Siberian Express.",
+   "seconds": 5287,
+   "height": 480,
+   "torrent": "https://archive.org/download/Horror_Express/Horror_Express_archive.torrent",
+   "file": "Horror_Express/Horror_Express.mp4",
+   "bytes": 548204944,
+   "popularity": 7928,
+   "page": "https://archive.org/details/Horror_Express",
+   "photo": true,
+   "art": {
+    "page": "https://archive.org/details/Horror_Express"
+   }
+  },
+  {
+   "id": "the-little-shop-of-horrors",
+   "title": "The Little Shop of Horrors",
+   "year": 1960,
+   "director": "Roger Corman",
+   "shelves": [
+    "horror",
+    "comedy"
+   ],
+   "logline": "A florist's assistant raises a remarkable plant with an awkward appetite.",
+   "seconds": 4351,
+   "height": 480,
+   "torrent": "https://archive.org/download/Little_ShopOf_Horrors.avi/Little_ShopOf_Horrors.avi_archive.torrent",
+   "file": "Little_ShopOf_Horrors.avi/The_Little_Shop_of_Horrors.mp4",
+   "bytes": 452596248,
+   "popularity": 7632,
+   "page": "https://archive.org/details/Little_ShopOf_Horrors.avi",
+   "photo": true,
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Little_Shop_of_Horrors_Mushnick%27s_interior.JPG",
+    "license": "Public domain",
+    "author": "Roger Corman"
+   }
+  },
+  {
+   "id": "teenagers-from-outer-space",
+   "title": "Teenagers from Outer Space",
+   "year": 1959,
+   "director": "Tom Graeff",
+   "shelves": [
+    "scifi"
+   ],
+   "logline": "An alien scout sent to clear Earth for livestock decides he likes it here.",
+   "seconds": 5129,
+   "height": 480,
+   "torrent": "https://archive.org/download/teenagers_from_outerspace/teenagers_from_outerspace_archive.torrent",
+   "file": "teenagers_from_outerspace/Teenagers_from_Outer_Space.mp4",
+   "bytes": 1046447923,
+   "popularity": 7379,
+   "page": "https://archive.org/details/teenagers_from_outerspace",
+   "photo": true,
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Teenagersouterspace.jpg",
+    "license": "Public domain",
+    "author": "Reynold Brown"
+   }
+  },
+  {
+   "id": "white-zombie",
+   "title": "White Zombie",
+   "year": 1932,
+   "director": "Victor Halperin",
+   "shelves": [
+    "horror"
+   ],
+   "logline": "A plantation owner in Haiti asks the wrong man for help winning a bride.",
+   "seconds": 3920,
+   "height": 480,
+   "torrent": "https://archive.org/download/white_zombie/white_zombie_archive.torrent",
+   "file": "white_zombie/white_zombie.mp4",
+   "bytes": 407863437,
+   "popularity": 7314,
+   "page": "https://archive.org/details/white_zombie",
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Poster_-_White_Zombie_01_Crisco_restoration.jpg",
+    "license": "Public domain",
+    "author": "Poster_-_White_Zombie_01.jpg: Unknown, possibly employee(s) of United Artists de"
+   }
+  },
+  {
+   "id": "the-hitch-hiker",
+   "title": "The Hitch-Hiker",
+   "year": 1953,
+   "director": "Ida Lupino",
+   "shelves": [
+    "noir"
+   ],
+   "logline": "Two friends on a fishing trip pick up a passenger who never closes one eye.",
+   "seconds": 4248,
+   "height": 480,
+   "torrent": "https://archive.org/download/Hitch_Hiker/Hitch_Hiker_archive.torrent",
+   "file": "Hitch_Hiker/Hitch-Hiker.mp4",
+   "bytes": 442543106,
+   "popularity": 6586,
+   "page": "https://archive.org/details/Hitch_Hiker",
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:The_Hitch-Hiker_(1953_poster).jpeg",
+    "license": "Public domain",
+    "author": "\"Copyright 1953 RKO Radio Pictures Inc.\""
+   }
+  },
+  {
+   "id": "my-man-godfrey",
+   "title": "My Man Godfrey",
+   "year": 1936,
+   "director": "Gregory La Cava",
+   "shelves": [
+    "comedy"
+   ],
+   "logline": "A socialite hires a butler from the city dump. He is better at this than they are.",
+   "seconds": 5687,
+   "height": 480,
+   "torrent": "https://archive.org/download/MyManGodfrey1936/MyManGodfrey1936_archive.torrent",
+   "file": "MyManGodfrey1936/MyManGodfrey1936.mp4",
+   "bytes": 590603785,
+   "popularity": 6384,
+   "page": "https://archive.org/details/MyManGodfrey1936",
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:My_Man_Godfrey_(1936_poster_-_Style_C).jpg",
+    "license": "Public domain",
+    "author": "Karoly Grosz"
+   }
+  },
+  {
+   "id": "kansas-city-confidential",
+   "title": "Kansas City Confidential",
+   "year": 1952,
+   "director": "Phil Karlson",
+   "shelves": [
+    "noir"
+   ],
+   "logline": "Framed for a robbery, a delivery driver goes looking for the four who did it.",
+   "seconds": 5941,
+   "height": 480,
+   "torrent": "https://archive.org/download/kansascityconfidencial/kansascityconfidencial_archive.torrent",
+   "file": "kansascityconfidencial/kansascityconfidencial.mp4",
+   "bytes": 615919464,
+   "popularity": 6158,
+   "page": "https://archive.org/details/kansascityconfidencial",
+   "photo": true,
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Lee_Van_Cleef-Dona_Drake_in_Kansas_City_Confidential.jpg",
+    "license": "Public domain",
+    "author": "film screenshot (Edward Small Prod. / United Artists)"
+   }
+  },
+  {
+   "id": "the-stranger",
+   "title": "The Stranger",
+   "year": 1946,
+   "director": "Orson Welles",
+   "shelves": [
+    "noir"
+   ],
+   "logline": "An investigator follows a fugitive to a quiet Connecticut town with a broken clock.",
+   "seconds": 5473,
+   "height": 480,
+   "torrent": "https://archive.org/download/TheStranger_0/TheStranger_0_archive.torrent",
+   "file": "TheStranger_0/The_Stranger.mp4",
+   "bytes": 570456474,
+   "popularity": 5724,
+   "page": "https://archive.org/details/TheStranger_0",
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:The_Stranger_(1946_film_poster).jpg",
+    "license": "Public domain",
+    "author": "\"Copyright 1946 RKO Radio Pictures, Inc.\""
+   }
+  },
+  {
+   "id": "meet-john-doe",
+   "title": "Meet John Doe",
+   "year": 1941,
+   "director": "Frank Capra",
+   "shelves": [
+    "comedy"
+   ],
+   "logline": "A reporter invents a desperate everyman, then has to hire one.",
+   "seconds": 7371,
+   "height": 480,
+   "torrent": "https://archive.org/download/meet_john_doe/meet_john_doe_archive.torrent",
+   "file": "meet_john_doe/meet_john_doe.mp4",
+   "bytes": 769066604,
+   "popularity": 5580,
+   "page": "https://archive.org/details/meet_john_doe",
+   "photo": true,
+   "art": {
+    "page": "https://archive.org/details/meet_john_doe"
+   }
+  },
+  {
+   "id": "steamboat-bill-jr",
+   "title": "Steamboat Bill, Jr.",
+   "year": 1928,
+   "director": "Charles Reisner",
+   "shelves": [
+    "comedy",
+    "silent"
+   ],
+   "logline": "A riverboat captain's delicate son arrives just ahead of a cyclone.",
+   "seconds": 4148,
+   "height": 480,
+   "torrent": "https://archive.org/download/steamboat_bill_ipod/steamboat_bill_ipod_archive.torrent",
+   "file": "steamboat_bill_ipod/steamboat_bill.mp4",
+   "bytes": 847628725,
+   "popularity": 5316,
+   "page": "https://archive.org/details/steamboat_bill_ipod",
+   "photo": true,
+   "art": {
+    "page": "https://archive.org/details/steamboat_bill_ipod"
+   }
+  },
+  {
+   "id": "the-phantom-planet",
+   "title": "The Phantom Planet",
+   "year": 1961,
+   "director": "William Marshall",
+   "shelves": [
+    "scifi"
+   ],
+   "logline": "An astronaut crash-lands on an asteroid and finds himself six inches tall.",
+   "seconds": 4925,
+   "height": 480,
+   "torrent": "https://archive.org/download/Phantom_Planet/Phantom_Planet_archive.torrent",
+   "file": "Phantom_Planet/The_Phantom_Planet.mp4",
+   "bytes": 512855084,
+   "popularity": 4573,
+   "page": "https://archive.org/details/Phantom_Planet",
+   "photo": true,
+   "art": {
+    "page": "https://archive.org/details/Phantom_Planet"
+   }
+  },
+  {
+   "id": "metropolis",
+   "title": "Metropolis",
+   "year": 1927,
+   "director": "Fritz Lang",
+   "shelves": [
+    "scifi",
+    "silent"
+   ],
+   "logline": "The son of the city's master goes below to see who keeps the lights on.",
+   "seconds": 7118,
+   "height": 480,
+   "torrent": "https://archive.org/download/Metropolis1927EnglishVersion/Metropolis1927EnglishVersion_archive.torrent",
+   "file": "Metropolis1927EnglishVersion/Metropolis_1927_English_Version.mp4",
+   "bytes": 737006464,
+   "popularity": 4012,
+   "page": "https://archive.org/details/Metropolis1927EnglishVersion",
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:1927_Boris_Bilinski_(1900-1948)_Plakat_f%C3%BCr_den_Film_Metropolis,_Staatliche_Museen_zu_Berlin.jpg",
+    "license": "Public domain",
+    "author": "Boris Konstantinovitch Bilinsky (1900–1948)"
+   }
+  },
+  {
+   "id": "royal-wedding",
+   "title": "Royal Wedding",
+   "year": 1951,
+   "director": "Stanley Donen",
+   "shelves": [
+    "comedy"
+   ],
+   "logline": "A brother-and-sister dance act takes its show, and its romances, to London.",
+   "seconds": 5497,
+   "height": 480,
+   "torrent": "https://archive.org/download/royal_wedding/royal_wedding_archive.torrent",
+   "file": "royal_wedding/royal_wedding.mp4",
+   "bytes": 572763705,
+   "popularity": 3969,
+   "page": "https://archive.org/details/royal_wedding",
+   "photo": true,
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Fred_Astaire_in_Royal_Wedding_(2).jpg",
+    "license": "Public domain"
+   }
+  },
+  {
+   "id": "nothing-sacred",
+   "title": "Nothing Sacred",
+   "year": 1937,
+   "director": "William A. Wellman",
+   "shelves": [
+    "comedy"
+   ],
+   "logline": "New York adopts a dying small-town girl, who is in perfect health.",
+   "seconds": 4450,
+   "height": 480,
+   "torrent": "https://archive.org/download/NothingSacred/NothingSacred_archive.torrent",
+   "file": "NothingSacred/NothingSacred.mp4",
+   "bytes": 442440689,
+   "popularity": 3868,
+   "page": "https://archive.org/details/NothingSacred",
+   "photo": true,
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Fredric_March_and_Carole_Lombard_in_Nothing_Sacred_3.jpg",
+    "license": "Public domain",
+    "author": "Film screenshot"
+   }
+  },
+  {
+   "id": "quicksand",
+   "title": "Quicksand",
+   "year": 1950,
+   "director": "Irving Pichel",
+   "shelves": [
+    "noir"
+   ],
+   "logline": "A mechanic borrows twenty dollars from the till. It gets worse from there.",
+   "seconds": 4742,
+   "height": 480,
+   "torrent": "https://archive.org/download/Quicksand_clear/Quicksand_clear_archive.torrent",
+   "file": "Quicksand_clear/Quicksand.mp4",
+   "bytes": 494184092,
+   "popularity": 3457,
+   "page": "https://archive.org/details/Quicksand_clear",
+   "photo": true,
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Mickey_Rooney-Jeanne_Cagney_in_Quicksand.jpg",
+    "license": "Public domain",
+    "author": "unknown (United Artists)"
+   }
+  },
+  {
+   "id": "nosferatu",
+   "title": "Nosferatu",
+   "year": 1922,
+   "director": "F. W. Murnau",
+   "shelves": [
+    "horror",
+    "silent"
+   ],
+   "logline": "An estate agent travels to the Carpathians and brings a plague home with him.",
+   "seconds": 5514,
+   "height": 480,
+   "torrent": "https://archive.org/download/Nosferatu1922/Nosferatu1922_archive.torrent",
+   "file": "Nosferatu1922/Nosferatu.mp4",
+   "bytes": 574390206,
+   "popularity": 3266,
+   "page": "https://archive.org/details/Nosferatu1922",
+   "photo": true,
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Wismar_Markt_Nosferatu_01_(cropped).jpg",
+    "license": "CC0",
+    "author": "J.-H. Janßen"
+   }
+  },
+  {
+   "id": "impact",
+   "title": "Impact",
+   "year": 1949,
+   "director": "Arthur Lubin",
+   "shelves": [
+    "noir"
+   ],
+   "logline": "A businessman survives a murder plot and lets the world think it worked.",
+   "seconds": 6578,
+   "height": 480,
+   "torrent": "https://archive.org/download/impact/impact_archive.torrent",
+   "file": "impact/impact.mp4",
+   "bytes": 686028700,
+   "popularity": 3155,
+   "page": "https://archive.org/details/impact",
+   "photo": true,
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Charles_Coburn-Helen_Walker_in_Impact.jpg",
+    "license": "Public domain",
+    "author": "film screenshot (Cardinal Pictures / United Artists)"
+   }
+  },
+  {
+   "id": "man-with-a-movie-camera",
+   "title": "Man with a Movie Camera",
+   "year": 1929,
+   "director": "Dziga Vertov",
+   "shelves": [
+    "silent"
+   ],
+   "logline": "One day in the life of a city, filmed by a man who will climb anything.",
+   "seconds": 4009,
+   "height": 240,
+   "torrent": "https://archive.org/download/ChelovekskinoapparatomManWithAMovieCamera/ChelovekskinoapparatomManWithAMovieCamera_archive.torrent",
+   "file": "ChelovekskinoapparatomManWithAMovieCamera/Chelovek_s_kino-apparatom_512kb.mp4",
+   "bytes": 257515942,
+   "popularity": 3007,
+   "page": "https://archive.org/details/ChelovekskinoapparatomManWithAMovieCamera",
+   "photo": true,
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Man_with_a_movie_camera_1929_2.png",
+    "license": "Public domain",
+    "author": "Dziga Vertov"
+   }
+  },
+  {
+   "id": "my-favorite-brunette",
+   "title": "My Favorite Brunette",
+   "year": 1947,
+   "director": "Elliott Nugent",
+   "shelves": [
+    "comedy"
+   ],
+   "logline": "A baby photographer minds a private eye's office and gets a case.",
+   "seconds": 5212,
+   "height": 480,
+   "torrent": "https://archive.org/download/my_favorite_brunette/my_favorite_brunette_archive.torrent",
+   "file": "my_favorite_brunette/my_favorite_brunette.mp4",
+   "bytes": 545071308,
+   "popularity": 2989,
+   "page": "https://archive.org/details/my_favorite_brunette",
+   "photo": true,
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:My_Favorite_Brunette_(1947)_1.jpg",
+    "license": "Public domain",
+    "author": "film screenshot (Paramount)"
+   }
+  },
+  {
+   "id": "sherlock-jr",
+   "title": "Sherlock Jr.",
+   "year": 1924,
+   "director": "Buster Keaton",
+   "shelves": [
+    "comedy",
+    "silent"
+   ],
+   "logline": "A projectionist who longs to be a detective dreams his way into the picture.",
+   "seconds": 2674,
+   "height": 720,
+   "torrent": "https://archive.org/download/sherlockjr1924_201909/sherlockjr1924_201909_archive.torrent",
+   "file": "sherlockjr1924_201909/Sherlock Jr. - Buster Keaton (1924) HD [720p].mp4",
+   "bytes": 354283591,
+   "popularity": 2350,
+   "page": "https://archive.org/details/sherlockjr1924_201909",
+   "photo": true,
+   "art": {
+    "page": "https://archive.org/details/sherlockjr1924_201909"
+   }
+  },
+  {
+   "id": "the-general",
+   "title": "The General",
+   "year": 1926,
+   "director": "Buster Keaton",
+   "shelves": [
+    "comedy",
+    "silent"
+   ],
+   "logline": "A railroad engineer chases his stolen locomotive deep into enemy territory.",
+   "seconds": 4732,
+   "height": 720,
+   "torrent": "https://archive.org/download/TheGeneral1926/TheGeneral1926_archive.torrent",
+   "file": "TheGeneral1926/The_General_1926_720p.mp4",
+   "bytes": 1003361613,
+   "popularity": 2313,
+   "page": "https://archive.org/details/TheGeneral1926",
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:The_General_(1926)_-_Movie_Poster_2.png",
+    "license": "Public domain",
+    "author": "United Artists Corporation"
+   }
+  },
+  {
+   "id": "charade",
+   "title": "Charade",
+   "year": 1963,
+   "director": "Stanley Donen",
+   "shelves": [
+    "noir",
+    "comedy"
+   ],
+   "logline": "A widow in Paris, a missing fortune, and a charming man with too many names.",
+   "seconds": 6785,
+   "height": 720,
+   "torrent": "https://archive.org/download/charade-1963-cary-grant-audrey-hepburn-comedy-mystery-romance-thriller-full-movie/charade-1963-cary-grant-audrey-hepburn-comedy-mystery-romance-thriller-full-movie_archive.torrent",
+   "file": "charade-1963-cary-grant-audrey-hepburn-comedy-mystery-romance-thriller-full-movie/Charade_READY.mp4",
+   "bytes": 424901742,
+   "popularity": 2300,
+   "page": "https://archive.org/details/charade-1963-cary-grant-audrey-hepburn-comedy-mystery-romance-thriller-full-movie",
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Charade_(1963_poster).jpg",
+    "license": "Public domain",
+    "author": "\"Copyright © 1963 by Universal Pictures Co., Inc.\""
+   }
+  },
+  {
+   "id": "a-bucket-of-blood",
+   "title": "A Bucket of Blood",
+   "year": 1959,
+   "director": "Roger Corman",
+   "shelves": [
+    "horror",
+    "comedy"
+   ],
+   "logline": "A busboy at a beatnik café becomes a celebrated sculptor. Nobody asks how.",
+   "seconds": 3928,
+   "height": 544,
+   "torrent": "https://archive.org/download/ABucketofBlood/ABucketofBlood_archive.torrent",
+   "file": "ABucketofBlood/Bucket_1959.mp4",
+   "bytes": 1711003992,
+   "popularity": 2072,
+   "page": "https://archive.org/details/ABucketofBlood",
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:A_Bucket_of_Blood_(1959_film_poster).png",
+    "license": "Public domain",
+    "author": "American International Pictures"
+   }
+  },
+  {
+   "id": "the-cabinet-of-dr-caligari",
+   "title": "The Cabinet of Dr. Caligari",
+   "year": 1920,
+   "director": "Robert Wiene",
+   "shelves": [
+    "horror",
+    "silent"
+   ],
+   "logline": "A fairground hypnotist, a sleepwalker, and a town where every angle is wrong.",
+   "seconds": 4463,
+   "height": 480,
+   "torrent": "https://archive.org/download/TheCabinetOfDr.Caligari1920FULLMOVIE/TheCabinetOfDr.Caligari1920FULLMOVIE_archive.torrent",
+   "file": "TheCabinetOfDr.Caligari1920FULLMOVIE/The Cabinet of Dr. Caligari (1920) FULL MOVIE.mp4",
+   "bytes": 338923562,
+   "popularity": 1894,
+   "page": "https://archive.org/details/TheCabinetOfDr.Caligari1920FULLMOVIE",
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:CABINETOFDRCALIGARI-poster.jpg",
+    "license": "Public domain",
+    "author": "Unknown authorUnknown author"
+   }
+  },
+  {
+   "id": "santa-claus-conquers-the-martians",
+   "title": "Santa Claus Conquers the Martians",
+   "year": 1964,
+   "director": "Nicholas Webster",
+   "shelves": [
+    "scifi",
+    "comedy"
+   ],
+   "logline": "Martian children need cheering up, so their leaders kidnap an expert.",
+   "seconds": 4806,
+   "height": 1080,
+   "torrent": "https://archive.org/download/y-2-mate.is-santa-claus-conquers-the-martians-1964-adventure-comedy-sci-fi-chris/y-2-mate.is-santa-claus-conquers-the-martians-1964-adventure-comedy-sci-fi-chris_archive.torrent",
+   "file": "y-2-mate.is-santa-claus-conquers-the-martians-1964-adventure-comedy-sci-fi-chris/Y2Mate.is - Santa Claus Conquers the Martians (1964) Adventure, Comedy, Sci-Fi, Christmas Movie-L4SZyeUGSM4-1080p-1639926880939.ia.mp4",
+   "bytes": 926349532,
+   "popularity": 1564,
+   "page": "https://archive.org/details/y-2-mate.is-santa-claus-conquers-the-martians-1964-adventure-comedy-sci-fi-chris",
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Santa_Claus_Conquers_the_Martians_1.jpg",
+    "license": "Public domain",
+    "author": "Uncredited, likely done for Embassy Pictures Corporation"
+   }
+  },
+  {
+   "id": "a-trip-to-the-moon",
+   "title": "A Trip to the Moon",
+   "year": 1902,
+   "director": "Georges Méliès",
+   "shelves": [
+    "scifi",
+    "silent"
+   ],
+   "logline": "Astronomers load themselves into a cannon and take aim.",
+   "seconds": 772,
+   "height": 720,
+   "torrent": "https://archive.org/download/ATripToTheMoonGeorgeMelies/ATripToTheMoonGeorgeMelies_archive.torrent",
+   "file": "ATripToTheMoonGeorgeMelies/A Trip to the Moon-George Méliès.mp4",
+   "bytes": 218115276,
+   "popularity": 1374,
+   "page": "https://archive.org/details/ATripToTheMoonGeorgeMelies",
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Voyage_dans_la_Lune_affiche.jpg",
+    "license": "Public domain",
+    "author": "Georges Méliès"
+   }
+  },
+  {
+   "id": "plan-9-from-outer-space",
+   "title": "Plan 9 from Outer Space",
+   "year": 1957,
+   "director": "Ed Wood",
+   "shelves": [
+    "scifi"
+   ],
+   "logline": "Visitors resurrect the dead to get humanity's attention. Results are mixed.",
+   "seconds": 4747,
+   "height": 720,
+   "torrent": "https://archive.org/download/plan-9-from-outer-space_202009/plan-9-from-outer-space_202009_archive.torrent",
+   "file": "plan-9-from-outer-space_202009/Plan 9 from Outer Space.mp4",
+   "bytes": 773495003,
+   "popularity": 1062,
+   "page": "https://archive.org/details/plan-9-from-outer-space_202009",
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Plan_nine_from_outer_space.jpg",
+    "license": "Public domain",
+    "author": "Distributors Corporation of America"
+   }
+  },
+  {
+   "id": "the-strange-love-of-martha-ivers",
+   "title": "The Strange Love of Martha Ivers",
+   "year": 1946,
+   "director": "Lewis Milestone",
+   "shelves": [
+    "noir"
+   ],
+   "logline": "A childhood secret has held a marriage together. Then an old friend drives into town.",
+   "seconds": 6949,
+   "height": 480,
+   "torrent": "https://archive.org/download/Martha_Ivers_movie/Martha_Ivers_movie_archive.torrent",
+   "file": "Martha_Ivers_movie/Strange_Love_Martha_Ivers.mp4",
+   "bytes": 725041529,
+   "popularity": 1012,
+   "page": "https://archive.org/details/Martha_Ivers_movie",
+   "photo": true,
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:The_Strange_Love_of_Martha_Ivers_1.jpg",
+    "license": "Public domain",
+    "author": "film screenshot (Paramount Pictures)"
+   }
+  },
+  {
+   "id": "doa",
+   "title": "D.O.A.",
+   "year": 1950,
+   "director": "Rudolph Maté",
+   "shelves": [
+    "noir"
+   ],
+   "logline": "A poisoned man has a few days left to solve his own murder.",
+   "seconds": 5014,
+   "height": 720,
+   "torrent": "https://archive.org/download/7.3-d.-o.-a.-1949/7.3-d.-o.-a.-1949_archive.torrent",
+   "file": "7.3-d.-o.-a.-1949/7.3 D.O.A. (1949) .ia.mp4",
+   "bytes": 641283091,
+   "popularity": 937,
+   "page": "https://archive.org/details/7.3-d.-o.-a.-1949",
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:D.O.A._(1950_poster).jpg",
+    "license": "Public domain",
+    "author": "\"Copyright 1950 – United Artists Corporation.\""
+   }
+  },
+  {
+   "id": "the-brain-that-wouldnt-die",
+   "title": "The Brain That Wouldn't Die",
+   "year": 1962,
+   "director": "Joseph Green",
+   "shelves": [
+    "scifi",
+    "horror"
+   ],
+   "logline": "A surgeon saves his fiancée, in part.",
+   "seconds": 4255,
+   "height": 480,
+   "torrent": "https://archive.org/download/brain_that_wouldnt_die/brain_that_wouldnt_die_archive.torrent",
+   "file": "brain_that_wouldnt_die/brain_that_wouldnt_die.mp4",
+   "bytes": 443076607,
+   "popularity": 929,
+   "page": "https://archive.org/details/brain_that_wouldnt_die",
+   "photo": true,
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Brainthatwouldntdie.jpg",
+    "license": "Public domain",
+    "author": "Joseph Green"
+   }
+  },
+  {
+   "id": "the-last-man-on-earth",
+   "title": "The Last Man on Earth",
+   "year": 1964,
+   "director": "Ubaldo Ragona",
+   "shelves": [
+    "horror",
+    "scifi"
+   ],
+   "logline": "By day he hunts the infected. By night they call him by name.",
+   "seconds": 5207,
+   "height": 720,
+   "torrent": "https://archive.org/download/TheLastManOnEarthHD/TheLastManOnEarthHD_archive.torrent",
+   "file": "TheLastManOnEarthHD/The Last Man on Earth HD.mp4",
+   "bytes": 748049328,
+   "popularity": 917,
+   "page": "https://archive.org/details/TheLastManOnEarthHD",
+   "photo": true,
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Vincent_Price_(Last_Man_on_Earth)_3.JPG",
+    "license": "Public domain",
+    "author": "Ubaldo Ragona"
+   }
+  },
+  {
+   "id": "the-phantom-of-the-opera",
+   "title": "The Phantom of the Opera",
+   "year": 1925,
+   "director": "Rupert Julian",
+   "shelves": [
+    "horror",
+    "silent"
+   ],
+   "logline": "Beneath the Paris Opera, a masked composer chooses his star.",
+   "seconds": 6165,
+   "height": 1080,
+   "torrent": "https://archive.org/download/PhantomOfTheOpera1925HD/PhantomOfTheOpera1925HD_archive.torrent",
+   "file": "PhantomOfTheOpera1925HD/Phantom of the Opera (Silent 1925).mp4",
+   "bytes": 1814784123,
+   "popularity": 728,
+   "page": "https://archive.org/details/PhantomOfTheOpera1925HD",
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:The_Phantom_of_the_Opera_(1925_film).jpg",
+    "license": "Public domain",
+    "author": "Universal Pictures"
+   }
+  },
+  {
+   "id": "safety-last",
+   "title": "Safety Last!",
+   "year": 1923,
+   "director": "Fred C. Newmeyer",
+   "shelves": [
+    "comedy",
+    "silent"
+   ],
+   "logline": "A shop clerk's publicity stunt leaves him climbing the building himself.",
+   "seconds": 4430,
+   "height": 1080,
+   "torrent": "https://archive.org/download/safety-last-1923/safety-last-1923_archive.torrent",
+   "file": "safety-last-1923/safety last 1923.mp4",
+   "bytes": 1986625629,
+   "popularity": 686,
+   "page": "https://archive.org/details/safety-last-1923",
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Safety_last_poster.jpg",
+    "license": "Public domain",
+    "author": "Unknown authorUnknown author"
+   }
+  },
+  {
+   "id": "battleship-potemkin",
+   "title": "Battleship Potemkin",
+   "year": 1925,
+   "director": "Sergei Eisenstein",
+   "shelves": [
+    "silent"
+   ],
+   "logline": "Sailors refuse rotten meat, and a mutiny spreads to the steps of Odessa.",
+   "seconds": 4297,
+   "height": 720,
+   "torrent": "https://archive.org/download/BattleshipPotemkin1925/BattleshipPotemkin1925_archive.torrent",
+   "file": "BattleshipPotemkin1925/Battleship Potemkin (1925).mp4",
+   "bytes": 1406275936,
+   "popularity": 376,
+   "page": "https://archive.org/details/BattleshipPotemkin1925",
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Vintage_Potemkin.jpg",
+    "license": "Public domain",
+    "author": "Not mentioned on poster"
+   }
+  },
+  {
+   "id": "sunrise-a-song-of-two-humans",
+   "title": "Sunrise: A Song of Two Humans",
+   "year": 1927,
+   "director": "F. W. Murnau",
+   "shelves": [
+    "silent"
+   ],
+   "logline": "A farmer plans something terrible, then spends a day in the city with his wife.",
+   "seconds": 5659,
+   "height": 720,
+   "torrent": "https://archive.org/download/sunrise-a-song-of-two-humans-f.-w.-murnau-1927/sunrise-a-song-of-two-humans-f.-w.-murnau-1927_archive.torrent",
+   "file": "sunrise-a-song-of-two-humans-f.-w.-murnau-1927/Sunrise A Song of Two Humans - F.W. Murnau (1927).ia.mp4",
+   "bytes": 714612001,
+   "popularity": 362,
+   "page": "https://archive.org/details/sunrise-a-song-of-two-humans-f.-w.-murnau-1927",
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Sunrise_-_A_Song_of_Two_Humans.jpg",
+    "license": "Public domain",
+    "author": "Breve Storia del Cinema"
+   }
+  },
+  {
+   "id": "the-passion-of-joan-of-arc",
+   "title": "The Passion of Joan of Arc",
+   "year": 1928,
+   "director": "Carl Theodor Dreyer",
+   "shelves": [
+    "silent"
+   ],
+   "logline": "A trial told almost entirely in faces.",
+   "seconds": 4929,
+   "height": 720,
+   "torrent": "https://archive.org/download/the-passion-of-joan-of-arc/the-passion-of-joan-of-arc_archive.torrent",
+   "file": "the-passion-of-joan-of-arc/The Passion of Joan of Arc.ia.mp4",
+   "bytes": 972155540,
+   "popularity": 360,
+   "page": "https://archive.org/details/the-passion-of-joan-of-arc",
+   "photo": true,
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Passion_of_Joan_of_Arc_movie_poster.jpg",
+    "license": "Public domain",
+    "author": "Unknown. Publisher: New York : Eloquent Press, N. Morgillo"
+   }
+  },
+  {
+   "id": "dementia-13",
+   "title": "Dementia 13",
+   "year": 1963,
+   "director": "Francis Ford Coppola",
+   "shelves": [
+    "horror"
+   ],
+   "logline": "A scheming widow visits the family castle, where someone is keeping an axe.",
+   "seconds": 4123,
+   "height": 1072,
+   "torrent": "https://archive.org/download/dementia.-13.1963/dementia.-13.1963_archive.torrent",
+   "file": "dementia.-13.1963/Dementia 13 (1963)/mp4/Dementia.13.1963.mp4",
+   "bytes": 1360658649,
+   "popularity": 312,
+   "page": "https://archive.org/details/dementia.-13.1963",
+   "photo": true,
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Dementia13.jpg",
+    "license": "Public domain"
+   }
+  },
+  {
+   "id": "too-late-for-tears",
+   "title": "Too Late for Tears",
+   "year": 1949,
+   "director": "Byron Haskin",
+   "shelves": [
+    "noir"
+   ],
+   "logline": "A bag of cash lands in the wrong car, and she has no intention of returning it.",
+   "seconds": 6070,
+   "height": 720,
+   "torrent": "https://archive.org/download/7.3-too-late-for-tears-1949/7.3-too-late-for-tears-1949_archive.torrent",
+   "file": "7.3-too-late-for-tears-1949/7.3 Too Late for Tears (1949).ia.mp4",
+   "bytes": 953897333,
+   "popularity": 216,
+   "page": "https://archive.org/details/7.3-too-late-for-tears-1949",
+   "photo": true,
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Toolatefortears.jpg",
+    "license": "Public domain",
+    "author": "Hunt Stromberg Productions"
+   }
+  },
+  {
+   "id": "the-lost-world",
+   "title": "The Lost World",
+   "year": 1925,
+   "director": "Harry O. Hoyt",
+   "shelves": [
+    "scifi",
+    "silent"
+   ],
+   "logline": "An expedition climbs a plateau in the Amazon that time has overlooked.",
+   "seconds": 5560,
+   "height": 720,
+   "torrent": "https://archive.org/download/TheLostWorld1925HQ/TheLostWorld1925HQ_archive.torrent",
+   "file": "TheLostWorld1925HQ/The Lost World 1925 HQ.mp4",
+   "bytes": 1004722653,
+   "popularity": 71,
+   "page": "https://archive.org/details/TheLostWorld1925HQ",
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:The_Lost_World_(1925)_-_film_poster.jpg",
+    "license": "Public domain",
+    "author": "First National Pictures"
+   }
+  },
+  {
+   "id": "the-gold-rush",
+   "title": "The Gold Rush",
+   "year": 1925,
+   "director": "Charlie Chaplin",
+   "shelves": [
+    "comedy",
+    "silent"
+   ],
+   "logline": "A lone prospector looks for gold, dinner, and company in the Klondike.",
+   "seconds": 85,
+   "height": 1080,
+   "torrent": "https://archive.org/download/turner_video_108180/turner_video_108180_archive.torrent",
+   "file": "turner_video_108180/108180.ia.mp4",
+   "bytes": 82950308,
+   "popularity": 70,
+   "page": "https://archive.org/details/turner_video_108180",
+   "photo": true,
+   "art": {
+    "page": "https://archive.org/details/turner_video_108180"
+   }
+  },
+  {
+   "id": "big-buck-bunny",
+   "title": "Big Buck Bunny",
+   "year": 2008,
+   "director": "Sacha Goedegebure",
+   "shelves": [
+    "open"
+   ],
+   "logline": "A gentle giant of a rabbit reaches the limit of his patience.",
+   "seconds": 635,
+   "height": 1080,
+   "torrent": "https://webtorrent.io/torrents/big-buck-bunny.torrent",
+   "file": "Big Buck Bunny/Big Buck Bunny.mp4",
+   "bytes": 276134947,
+   "popularity": 0,
+   "page": "https://peach.blender.org/",
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Big_buck_bunny_poster_big.jpg",
+    "license": "CC BY 3.0",
+    "author": "(c) copyright Blender Foundation | peach.blender.org"
+   }
+  },
+  {
+   "id": "sintel",
+   "title": "Sintel",
+   "year": 2010,
+   "director": "Colin Levy",
+   "shelves": [
+    "open"
+   ],
+   "logline": "A young woman crosses the world to find the dragon she once raised.",
+   "seconds": 888,
+   "height": 436,
+   "torrent": "https://webtorrent.io/torrents/sintel.torrent",
+   "file": "Sintel/Sintel.mp4",
+   "bytes": 129241752,
+   "popularity": 0,
+   "page": "https://durian.blender.org/",
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Sintel_poster.jpg",
+    "license": "CC BY 3.0",
+    "author": "(c) copyright Blender Foundation | durian.blender.org"
+   }
+  },
+  {
+   "id": "cosmos-laundromat",
+   "title": "Cosmos Laundromat",
+   "year": 2015,
+   "director": "Mathieu Auvray",
+   "shelves": [
+    "open"
+   ],
+   "logline": "A despondent sheep meets a salesman offering any life he likes.",
+   "seconds": 731,
+   "height": 804,
+   "torrent": "https://webtorrent.io/torrents/cosmos-laundromat.torrent",
+   "file": "Cosmos Laundromat/Cosmos Laundromat.mp4",
+   "bytes": 220087570,
+   "popularity": 0,
+   "page": "https://gooseberry.blender.org/",
+   "photo": true,
+   "art": {
+    "page": "https://gooseberry.blender.org/"
+   }
+  }
+ ]
+}

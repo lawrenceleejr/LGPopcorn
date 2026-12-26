@@ -21,11 +21,19 @@ let artTimer
 
 const player = createPlayer($('#player'), connect(), () => {
   show('detail')
-  afterPaint(() => { renderShelves(); paint() }) // Continue Watching has changed
+  afterPaint(() => {
+    if (bookmarks() === drawnWith) return
+    renderShelves() // Continue Watching has changed
+    paint()
+  })
 })
 
 
+const bookmarks = () => JSON.stringify(progress.recent().map(id => [id, progress.fraction(id).toFixed(2)]))
+let drawnWith
+
 function renderShelves () {
+  drawnWith = bookmarks()
   const showing = current
   const rowName = shelves[row] && shelves[row].name
   const columns = new Map(shelves.map(s => [s.name, s.col]))
@@ -87,6 +95,7 @@ function paint (still) {
   shelves.forEach((s, r) => {
     s.el.classList.toggle('focus', r === row)
     s.el.classList.toggle('past', r < row)
+    s.el.classList.toggle('far', r > row + 2) // off screen: not worth painting
   })
   const shelf = shelves[row]
   if (!still) {
@@ -95,10 +104,15 @@ function paint (still) {
     const max = Math.max(0, shelf.films.length - visible - 1)
     shelf.strip.style.transform = `translateX(${-260 * Math.min(max, Math.max(0, shelf.col - 3))}px)`
   }
-  describe(films.get(shelf.films[shelf.col]))
+  // The moved focus is the answer to the key; the words follow a frame later.
+  const film = films.get(shelf.films[shelf.col])
+  if (current && !still) afterPaint(() => { if (film === selected()) describe(film) })
+  else describe(film)
   clearTimeout(artTimer)
   artTimer = setTimeout(loadArt, 60)
 }
+
+function selected () { return films.get(shelves[row].films[shelves[row].col]) }
 
 /** Fetch posters around the focus, a few at a time, never in a key handler. */
 function loadArt () {
@@ -153,9 +167,9 @@ function backdrop (film) {
 
 function show (next) {
   view = next
-  home.className = next === 'detail' ? 'detail' : ''
-  home.hidden = next === 'player'
-  $('#backdrop').hidden = next === 'player' // the TV draws video beneath the page
+  describe(selected()) // in case the key came before the words did
+  home.className = next === 'home' ? '' : next === 'detail' ? 'detail' : 'detail away'
+  $('#backdrop').className = next === 'player' ? 'away' : '' // the TV draws video beneath the page
   if (next === 'detail') renderActions()
 }
 
@@ -222,8 +236,7 @@ document.addEventListener('keydown', e => {
   else if (k === 'up') row = Math.max(0, row - 1)
   else if (k === 'down') row = Math.min(shelves.length - 1, row + 1)
   else if (k === 'ok') return show('detail')
-  else if (k === 'play' || k === 'playpause') return play(progress.get(current.id))
-  else if (k === 'back') return exit()
+  else if (k === 'play' || k === 'playpause') { describe(selected()); return play(progress.get(current.id)) } else if (k === 'back') return exit()
   else return
   const was = focused
   paint()

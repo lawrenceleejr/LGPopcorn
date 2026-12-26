@@ -35,6 +35,7 @@ const norm = s => slug(String(s)).replace(/^(the|a|an)-/, '').replace(/-/g, '')
 
 async function get (url, type = 'json', headers = {}) {
   const file = path.join(CACHE, crypto.createHash('sha1').update(url).digest('hex'))
+  if (!FRESH && fs.existsSync(file + '.failed')) throw new Error('failed before; use --fresh to retry')
   if (FRESH || !fs.existsSync(file)) {
     for (let attempt = 0; ; attempt++) {
       try {
@@ -47,7 +48,10 @@ async function get (url, type = 'json', headers = {}) {
         fs.writeFileSync(file, Buffer.from(await res.arrayBuffer()))
         break
       } catch (err) {
-        if (attempt >= 3 || err.status === 404) throw err
+        if (attempt >= 3 || err.status === 404) {
+          if (err.status !== 429) fs.writeFileSync(file + '.failed', err.message)
+          throw err
+        }
         await sleep(1500 * 2 ** attempt)
       }
     }
@@ -111,8 +115,9 @@ async function wikidata (films) {
 const seconds = v => String(v || 0).split(':').reduce((t, x) => t * 60 + parseFloat(x), 0)
 
 /** The best MP4 in an Archive item that a TV can decode and stream. */
-function bestFile (meta) {
+function bestFile (meta, forced) {
   return (meta.files || [])
+    .filter(f => !forced || f.name === forced)
     .filter(f => /\.mp4$/i.test(f.name) && !REJECT.test(f.name) && !/[#?]/.test(f.name))
     .map(f => ({ path: f.name, bytes: +f.size, width: +f.width, height: +f.height, seconds: seconds(f.length), h264: /h\.?264/i.test(f.format) }))
     .filter(f => f.height >= 240 && f.height <= 1080 && f.seconds > 0 && f.bytes * 8 / f.seconds < 12e6)
@@ -146,8 +151,9 @@ async function archiveSource (film, facts) {
     try {
       const meta = await get('https://archive.org/metadata/' + encodeURIComponent(id))
       if (!meta.metadata || meta.is_dark || meta.metadata['access-restricted-item']) continue
-      const file = bestFile(meta)
+      const file = bestFile(meta, (overrides[film.id] || {}).file)
       if (!file) continue
+      if (!forced && !facts.minutes && file.seconds < 2400) continue // likely a clip
       // Skip excerpts, serials and double bills by comparing running times.
       if (!forced && facts.minutes && Math.abs(file.seconds / 60 - facts.minutes) > facts.minutes * 0.25) continue
       const stats = (await get('https://archive.org/advancedsearch.php?output=json&rows=1&fl[]=downloads&fl[]=month&q=' + encodeURIComponent('identifier:' + id))).response.docs[0] || {}
