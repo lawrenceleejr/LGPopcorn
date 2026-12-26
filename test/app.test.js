@@ -74,6 +74,12 @@ test('browse, play, seek and resume with the remote', { skip: !chromium && 'need
     await page.waitForFunction(t => document.querySelector('video').currentTime > t + 95, before, { timeout: 5000 })
     await playing()
     assert.ok(await time() < before + 110)
+    await page.waitForTimeout(1200)
+    const covered = await page.evaluate(() => {
+      const mark = document.querySelector('#scrub .mark').getBoundingClientRect().right
+      return Array.from(document.querySelectorAll('#scrub .held i')).some(i => { const r = i.getBoundingClientRect(); return r.left <= mark && r.right > mark + 50 })
+    })
+    assert.ok(covered, 'the scrubber shows the film buffered from the playhead on')
     await shot('sought')
 
     await page.keyboard.press('Enter')

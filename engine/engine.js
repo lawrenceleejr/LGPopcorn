@@ -141,6 +141,7 @@ class Engine {
       needed: Math.round(s.film.bytes / s.film.seconds),
       ahead: s.window.bufferedAhead(),
       held: s.window.held(),
+      delivered: s.window.delivered(),
       memory: s.window.store.bytes
     })
   }

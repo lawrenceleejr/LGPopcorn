@@ -80,9 +80,11 @@ export function createPlayer (el, engine, onclose) {
     part('played').style.transform = `scaleX(${at})`
     part('mark').style.transform = `translateX(${at * width - 2}px)`
     // Keep the time label on screen, and drop the total where the two would collide.
-    const nudge = Math.max(0, 80 - at * width) - Math.max(0, at * width + 80 - width)
-    part('mark').firstChild.style.transform = `translateX(${nudge}px)`
-    part('mark').firstChild.textContent = clock(position())
+    const label = part('mark').firstChild
+    label.textContent = clock(position())
+    const half = label.offsetWidth / 2
+    const x = Math.min(width - half, Math.max(half, at * width)) - at * width - half + 2
+    label.style.transform = `translateX(${x}px)`
     part('total').textContent = clock(duration())
     part('total').style.opacity = at * width > width - 230 ? 0 : 1
   }
@@ -95,13 +97,28 @@ export function createPlayer (el, engine, onclose) {
       if (s.state === 'error') return fail(s.error)
       if (s.state !== 'streaming') return
       if (video.readyState < 3 && !video.error) say(s.speed ? `Buffering  ·  ${mbps(s.speed)} Mb/s` : 'Waiting for the first pieces…')
-      drawHeld(s.held)
+      drawHeld(s.held, s.delivered)
       drawFlow(s)
     }).catch(() => { if (mine === session && ++misses === 10) fail('The streaming service stopped responding.') })
   }
 
-  // The scrubber doubles as a map of the torrent: thick where pieces are in memory.
-  function drawHeld (ranges) {
+  // The scrubber doubles as a map of the torrent: thick where the film can play
+  // right now, whether the player has it or it is still in the engine's window.
+  function drawHeld (ranges, delivered) {
+    // Players under-report their own buffer, so also count what the engine has
+    // sent since the last seek. Anything behind the playhead may be discarded.
+    const at = video.currentTime / duration()
+    ranges = ranges.slice()
+    if (at >= delivered[0] && at < delivered[1]) ranges.push([at, delivered[1]])
+    for (let i = 0; i < video.buffered.length; i++) {
+      ranges.push([video.buffered.start(i) / duration(), video.buffered.end(i) / duration()])
+    }
+    ranges = ranges.sort((a, b) => a[0] - b[0]).reduce((out, r) => {
+      const prev = out[out.length - 1]
+      if (prev && r[0] <= prev[1] + 0.002) prev[1] = Math.max(prev[1], r[1])
+      else out.push([r[0], r[1]])
+      return out
+    }, [])
     const held = part('held')
     held.textContent = ''
     ranges.forEach(([from, to]) => {

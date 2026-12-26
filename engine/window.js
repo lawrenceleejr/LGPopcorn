@@ -60,6 +60,7 @@ class Reader extends Readable {
   constructor (win, start, end) {
     super({ highWaterMark: 256 * 1024 })
     this.win = win
+    this.start = start
     this.pos = start // torrent-absolute byte offsets, end inclusive
     this.end = end
     this.waiting = false
@@ -121,6 +122,7 @@ class StreamWindow {
 
   advanced (reader) {
     this.readers = [reader].concat(this.readers.filter(r => r !== reader))
+    this.latest = reader // kept after it closes, for delivered()
     this.head = Math.min(reader.piece, this.last)
     this.schedule()
   }
@@ -194,6 +196,12 @@ class StreamWindow {
     let i = this.head
     while (i <= this.last && this.store.pieces.has(i)) i++
     return (i - this.head) * this.pieceLength
+  }
+
+  /** What the player has been sent in its current read, as fractions of the file. */
+  delivered () {
+    if (!this.latest) return [0, 0]
+    return [this.latest.start, this.latest.pos].map(b => (b - this.file.offset) / this.file.length)
   }
 
   /** Held pieces as [from, to] fractions of the file, for the scrubber. */
