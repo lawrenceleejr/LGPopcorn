@@ -1,0 +1,72 @@
+@import "@fontsource/figtree/latin-400.css";
+@import "@fontsource/figtree/latin-600.css";
+@import "@fontsource/figtree/latin-800.css";
+
+/* Fixed 1920x1080 stage. Oldest target is Chromium 68: no flex gap, no
+   aspect-ratio, no :is(). Only transform and opacity are animated. */
+:root { --ink: #f4efe4; --dim: rgba(244, 239, 228, .66); --night: #0c0d12; --butter: #f3c969; --edge: 96px; --ease: cubic-bezier(.2, .8, .2, 1) }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+[hidden] { display: none !important }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--night); color: var(--ink); font: 400 28px/1.4 Figtree, sans-serif }
+button { font: inherit; color: inherit; background: none; border: 0; outline: 0; cursor: pointer }
+
+#backdrop, #backdrop div { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px }
+#backdrop .still { background: center 25% / cover no-repeat; opacity: 0; transition: opacity .7s }
+#backdrop .still.on { opacity: 1 }
+#backdrop .shade { background:
+  linear-gradient(90deg, rgba(12, 13, 18, .9) 0, rgba(12, 13, 18, .62) 38%, rgba(12, 13, 18, 0) 72%),
+  linear-gradient(0deg, #0c0d12 14%, rgba(12, 13, 18, .82) 38%, rgba(12, 13, 18, 0) 70%) }
+
+#hero { position: absolute; left: var(--edge); top: 96px; width: 1000px; height: 440px; transition: transform .45s var(--ease) }
+#hero h1 { font-weight: 800; font-size: 84px; line-height: 1; letter-spacing: -.025em; max-height: 252px; overflow: hidden; padding-bottom: 8px }
+#hero h1.long { font-size: 64px }
+#hero .meta { margin-top: 18px; color: var(--dim); font-weight: 600 }
+#hero .logline { margin-top: 12px; font-size: 32px; max-width: 860px }
+#hero .actions, #hero .credit { opacity: 0; transition: opacity .3s }
+#hero .actions { margin-top: 36px; white-space: nowrap }
+#hero .credit { margin-top: 32px; font-size: 24px; color: var(--dim) }
+.detail #hero { transform: translateY(330px) }
+.detail #hero .actions, .detail #hero .credit { opacity: 1 }
+
+.action { height: 72px; padding: 0 40px; margin-right: 24px; border-radius: 36px; font-weight: 600; font-size: 30px; background: rgba(244, 239, 228, .16); transition: transform .25s var(--ease) }
+.action.focus { background: var(--ink); color: var(--night); transform: scale(1.07) }
+
+#shelves { position: absolute; top: 566px; left: 0; width: 1920px; transition: transform .45s var(--ease), opacity .3s }
+.detail #shelves { opacity: 0; pointer-events: none }
+.shelf { height: 452px; transition: opacity .3s }
+.shelf.past { opacity: 0 }
+.shelf h2 { padding-left: var(--edge); font-size: 30px; font-weight: 600; color: var(--dim); height: 62px }
+.shelf.focus h2 { color: var(--ink) }
+.row { padding-left: var(--edge); white-space: nowrap; font-size: 0; transition: transform .45s var(--ease) }
+.poster { position: relative; width: 226px; height: 339px; margin-right: 34px; border-radius: 12px; background: #1c1e27 center / cover no-repeat; box-shadow: 0 8px 20px rgba(0, 0, 0, .4); transition: transform .3s var(--ease); vertical-align: top }
+.poster::before { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; border-radius: 12px; opacity: 0; transition: opacity .3s;
+  box-shadow: 0 0 0 4px var(--ink), 0 30px 56px rgba(0, 0, 0, .7); background: linear-gradient(155deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, 0) 42%) }
+.poster.focus { transform: scale(1.1); z-index: 2 }
+.poster.focus::before { opacity: 1 }
+.poster i { position: absolute; left: 14px; bottom: 14px; height: 6px; border-radius: 3px; background: var(--butter) }
+
+#player, #player video { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px }
+#player { background: #000 }
+#notice { position: absolute; top: 480px; left: 460px; width: 1000px; text-align: center; font-size: 34px; text-shadow: 0 2px 12px #000 }
+#controls { position: absolute; left: 0; bottom: 0; width: 1920px; height: 420px; padding: 150px var(--edge) 0; background: linear-gradient(0deg, rgba(0, 0, 0, .88), rgba(0, 0, 0, 0)); opacity: 0; transition: opacity .3s }
+#player.show #controls { opacity: 1 }
+#controls .top { display: flex; justify-content: space-between; align-items: flex-end; height: 108px }
+#controls h2 { font-size: 48px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1 }
+#flow { display: flex; align-items: flex-end; font-size: 24px; line-height: 1.3; color: var(--dim) }
+#flow figcaption { width: 270px; margin-left: 18px; white-space: pre-line }
+#flow b { color: var(--ink); font-weight: 600 }
+#flow svg { overflow: visible }
+#flow polyline { fill: none; stroke: var(--ink); stroke-width: 2 }
+#flow line { stroke: var(--butter); stroke-width: 1.5 }
+#flow circle { fill: var(--ink) }
+
+#scrub { position: relative; height: 90px; margin-top: 30px; cursor: pointer }
+#scrub div { position: absolute; top: 0 }
+#scrub .rail { top: 7px; left: 0; width: 100%; height: 2px; background: rgba(244, 239, 228, .35) }
+#scrub .held, #scrub .held i { left: 0; width: 100%; height: 6px }
+#scrub .held { top: 5px }
+#scrub .held i { position: absolute; background: rgba(244, 239, 228, .6) }
+#scrub .played { top: 5px; left: 0; width: 100%; height: 6px; background: var(--butter); transform-origin: 0 0; transform: scaleX(0) }
+#scrub .mark { left: 0; width: 4px; height: 16px; background: var(--ink) }
+#scrub .mark span { position: absolute; top: 24px; left: -80px; width: 164px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums }
+#scrub .total { top: 24px !important; right: 0; color: var(--dim); font-variant-numeric: tabular-nums }

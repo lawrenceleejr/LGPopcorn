@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LGPopcorn</title>
+<meta name="viewport" content="width=1920">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="backdrop" aria-hidden="true"><div class="still"></div><div class="still"></div><div class="shade"></div></div>
+<main id="home">
+  <section id="hero"><h1></h1><p class="meta"></p><p class="logline"></p><div class="actions"></div><p class="credit"></p></section>
+  <div id="shelves"></div>
+</main>
+<section id="player" hidden>
+  <video></video>
+  <p id="notice" role="status"></p>
+  <div id="controls">
+    <div class="top"><h2></h2><figure id="flow"><svg width="300" height="56" aria-hidden="true"></svg><figcaption></figcaption></figure></div>
+    <div id="scrub"><div class="rail"></div><div class="held"></div><div class="played"></div><div class="mark"><span></span></div><div class="total"></div></div>
+  </div>
+</section>
+<script src="app.js"></script>
+</body>
+</html>

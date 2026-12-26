@@ -1,0 +1,5 @@
+{
+  "id": "com.lgpopcorn.app.service",
+  "description": "LGPopcorn torrent engine",
+  "services": [{ "name": "com.lgpopcorn.app.service", "description": "LGPopcorn torrent engine" }]
+}

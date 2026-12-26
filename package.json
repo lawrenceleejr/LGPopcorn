@@ -1,0 +1,21 @@
+{
+  "name": "lgpopcorn",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Couch-first torrent streaming for LG webOS TVs, with a public-domain film catalogue",
+  "scripts": {
+    "catalog": "node scripts/build-catalog.js",
+    "build": "node scripts/build.js",
+    "package": "node scripts/build.js && ares-package dist/app dist/service --outdir dist",
+    "start": "node scripts/build.js && node engine/cli.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "webtorrent": "^1.9.7"
+  },
+  "devDependencies": {
+    "@fontsource/figtree": "^6.0.0",
+    "@webos-tools/cli": "^3.2.6",
+    "esbuild": "^0.25.12"
+  }
+}

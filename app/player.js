@@ -1,0 +1,186 @@
+import { progress, clock } from './shared.js'
+
+const mbps = bytes => (bytes * 8 / 1e6).toFixed(1)
+
+export function createPlayer (el, engine, onclose) {
+  const video = el.querySelector('video')
+  const notice = el.querySelector('#notice')
+  const scrub = el.querySelector('#scrub')
+  const part = name => scrub.querySelector('.' + name)
+  const flow = el.querySelector('#flow')
+  const width = 1728
+
+  let film = null
+  let session = 0 // bumped on open and close, so late callbacks can tell they are stale
+  let resumeAt = 0
+  let target = null // where a run of skips will land, until it is committed
+  let seekTimer, hideTimer, poll, lastSave, misses
+
+  function open (f, at) {
+    const mine = ++session
+    film = f
+    resumeAt = at || 0
+    target = null
+    misses = 0
+    lastSave = 0
+    el.hidden = false
+    el.querySelector('h2').textContent = f.title
+    part('held').textContent = ''
+    flow.style.visibility = 'hidden'
+    say('Finding peers…')
+    reveal()
+    draw()
+    engine.play(f.id).then(s => {
+      if (mine !== session) return
+      if (s.error) throw new Error(s.error)
+      video.src = engine.url(f.id)
+      const p = video.play()
+      if (p) p.catch(() => {}) // autoplay refusals; the error event covers the rest
+      poll = setInterval(refresh, 1000)
+    }).catch(err => { if (mine === session) fail(err.message) })
+  }
+
+  function close () {
+    session++
+    remember()
+    clearInterval(poll)
+    clearTimeout(seekTimer)
+    clearTimeout(hideTimer)
+    film = null
+    video.pause()
+    video.removeAttribute('src')
+    video.load()
+    engine.stop()
+    el.hidden = true
+    onclose()
+  }
+
+  function fail (message) {
+    clearInterval(poll)
+    say(message + '\nPress Back to choose something else.')
+  }
+
+  const say = text => { notice.textContent = text; notice.style.whiteSpace = 'pre-line' }
+  const duration = () => video.duration || (film ? film.seconds : 0)
+  const position = () => target !== null ? target : (video.readyState ? video.currentTime : resumeAt)
+
+  function remember () {
+    // Before the film has loaded, currentTime is 0 and would erase the bookmark.
+    if (film && video.readyState && !resumeAt) progress.save(film.id, video.currentTime, video.duration)
+  }
+
+  function reveal () {
+    el.classList.add('show')
+    clearTimeout(hideTimer)
+    hideTimer = setTimeout(() => { if (!video.paused && target === null && !notice.textContent) el.classList.remove('show') }, 4000)
+  }
+
+  function draw () {
+    const at = Math.min(1, position() / (duration() || 1))
+    part('played').style.transform = `scaleX(${at})`
+    part('mark').style.transform = `translateX(${at * width - 2}px)`
+    // Keep the time label on screen, and drop the total where the two would collide.
+    const nudge = Math.max(0, 80 - at * width) - Math.max(0, at * width + 80 - width)
+    part('mark').firstChild.style.transform = `translateX(${nudge}px)`
+    part('mark').firstChild.textContent = clock(position())
+    part('total').textContent = clock(duration())
+    part('total').style.opacity = at * width > width - 230 ? 0 : 1
+  }
+
+  function refresh () {
+    const mine = session
+    engine.status().then(s => {
+      if (mine !== session) return
+      misses = 0
+      if (s.state === 'error') return fail(s.error)
+      if (s.state !== 'streaming') return
+      if (video.readyState < 3 && !video.error) say(s.speed ? `Buffering  ·  ${mbps(s.speed)} Mb/s` : 'Waiting for the first pieces…')
+      drawHeld(s.held)
+      drawFlow(s)
+    }).catch(() => { if (mine === session && ++misses === 10) fail('The streaming service stopped responding.') })
+  }
+
+  // The scrubber doubles as a map of the torrent: thick where pieces are in memory.
+  function drawHeld (ranges) {
+    const held = part('held')
+    held.textContent = ''
+    ranges.forEach(([from, to]) => {
+      const seg = document.createElement('i')
+      seg.style.left = from * width + 'px'
+      seg.style.width = Math.max(2, (to - from) * width) + 'px'
+      held.appendChild(seg)
+    })
+  }
+
+  // Sixty seconds of download speed against the rate the film needs.
+  function drawFlow (s) {
+    const h = 56
+    const w = 300
+    const top = Math.max(s.needed * 1.25, Math.max.apply(null, s.history.concat(1)))
+    const x = i => w - (s.history.length - 1 - i) * (w / 59)
+    const y = v => h - v / top * h
+    const now = s.history[s.history.length - 1] || 0
+    flow.querySelector('svg').innerHTML =
+      `<line x1="0" x2="${w}" y1="${y(s.needed)}" y2="${y(s.needed)}"/>` +
+      `<polyline points="${s.history.map((v, i) => x(i).toFixed(1) + ',' + y(v).toFixed(1)).join(' ')}"/>` +
+      `<circle cx="${w}" cy="${y(now)}" r="4"/>`
+    const from = s.peers ? `${s.peers} ${s.peers === 1 ? 'peer' : 'peers'}` : s.webseeds ? 'web seed' : 'no peers yet'
+    flow.querySelector('figcaption').innerHTML = `<b>${mbps(now)} Mb/s</b> from ${from}\nfilm needs ${mbps(s.needed)}`
+    flow.style.visibility = 'visible'
+  }
+
+  // Skips accumulate and commit once, so holding the key does not make the
+  // engine chase a dozen positions.
+  function skip (seconds) {
+    if (!video.readyState) return
+    target = Math.min(duration() - 5, Math.max(0, position() + seconds))
+    clearTimeout(seekTimer)
+    seekTimer = setTimeout(commit, 500)
+    reveal()
+    draw()
+  }
+  function commit () { video.currentTime = target; target = null; reveal() }
+
+  function toggle (play) {
+    if (play === undefined) play = video.paused
+    if (play) { const p = video.play(); if (p) p.catch(() => {}) } else video.pause()
+    reveal()
+  }
+
+  function key (k) {
+    if (k === 'back' || k === 'stop') return close()
+    if (k === 'left' || k === 'rewind') return skip(k === 'left' ? -10 : -60)
+    if (k === 'right' || k === 'forward') return skip(k === 'right' ? 10 : 60)
+    if (k === 'ok' && target !== null) { clearTimeout(seekTimer); return commit() }
+    if (k === 'ok' || k === 'playpause') return toggle()
+    if (k === 'play' || k === 'pause') return toggle(k === 'play')
+    reveal()
+  }
+
+  video.addEventListener('loadedmetadata', () => {
+    if (resumeAt) video.currentTime = resumeAt
+    resumeAt = 0
+    draw()
+  })
+  video.addEventListener('timeupdate', () => {
+    if (Date.now() - lastSave > 5000) { lastSave = Date.now(); remember() }
+    if (el.classList.contains('show')) draw()
+  })
+  video.addEventListener('playing', () => { say(''); reveal() })
+  video.addEventListener('waiting', () => { say('Buffering…'); reveal() })
+  video.addEventListener('canplay', () => say(''))
+  video.addEventListener('pause', () => { if (film) reveal() })
+  video.addEventListener('ended', () => { if (film) close() })
+  video.addEventListener('error', () => { if (film && video.getAttribute('src')) fail('This film could not be played.') })
+  document.addEventListener('visibilitychange', () => { if (document.hidden && film) { remember(); video.pause() } })
+
+  el.addEventListener('mousemove', e => { if (e.movementX || e.movementY) reveal() })
+  video.addEventListener('click', () => toggle())
+  scrub.addEventListener('click', e => {
+    if (!video.readyState) return
+    video.currentTime = Math.min(1, Math.max(0, (e.clientX - 96) / width)) * duration()
+    reveal()
+  })
+
+  return { open, key }
+}
