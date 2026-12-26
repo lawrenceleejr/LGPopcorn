@@ -99,10 +99,10 @@ test('streams a whole film in order, within the memory budget', { timeout: 60000
       const s = await api('status')
       peak = Math.max(peak, s.memory)
       assert.ok(s.peers >= 1, 'has a peer')
-      // Nothing may be fetched beyond the look-ahead, wherever we are.
-      const furthest = Math.max(...s.held.map(r => r[1])) * SIZE
-      // (67 MB, plus what is in flight between the engine and us.)
-      assert.ok(furthest - got <= 75 * MB, `fetched ${Math.round((furthest - got) / MB)} MB ahead`)
+      // Nothing may be fetched beyond the look-ahead, wherever we are. Measured
+      // from the engine's position; ours lags by what is in the socket's buffers.
+      const ahead = (Math.max(...s.held.map(r => r[1])) - s.delivered[1]) * SIZE
+      assert.ok(ahead <= 69 * MB, `fetched ${Math.round(ahead / MB)} MB ahead`)
     }
   }
   assert.equal(got, SIZE)

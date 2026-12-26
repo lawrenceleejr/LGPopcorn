@@ -76,6 +76,14 @@ npm test                        # streams through a local swarm, then drives the
 NODE_BIN=/path/to/node8 npm test   # run the service under a TV's Node version
 ```
 
+Every key press must be visibly answered within 50 ms, even when posters, the
+engine and peers have yet to respond. `test/latency.test.js` measures it, from
+key event to painted frame, on a CPU slowed six times with the network stalled,
+and CI fails if any interaction's 75th percentile goes over.
+
+CI also streams under each Node version LG ships and attaches the built `.ipk`
+to every run.
+
 Chromium builds without H.264 cannot play the real films; use Chrome for that.
 
 **Older TV, or a slow one?** Run the engine on a computer instead:
