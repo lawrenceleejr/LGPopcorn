@@ -24,7 +24,7 @@ button { font: inherit; color: inherit; background: none; border: 0; outline: 0;
 #hero .logline { margin-top: 12px; font-size: 32px; max-width: 860px }
 #hero .actions, #hero .credit { opacity: 0; transition: opacity .3s }
 #hero .actions { margin-top: 36px; white-space: nowrap }
-#hero .credit { margin-top: 32px; font-size: 24px; color: var(--dim) }
+#hero .credit { white-space: pre-line; margin-top: 32px; font-size: 24px; color: var(--dim) }
 .detail #hero { transform: translateY(330px) }
 .detail #hero .actions, .detail #hero .credit { opacity: 1 }
 

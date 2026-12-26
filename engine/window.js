@@ -86,6 +86,8 @@ class Reader extends Readable {
   _destroy (err, cb) { this.win.release(this); cb(err) }
 }
 
+Reader.emitsClose = true // see node8.js
+
 class StreamWindow {
   constructor (torrent, file, store, budget) {
     this.torrent = torrent

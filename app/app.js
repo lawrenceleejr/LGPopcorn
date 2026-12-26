@@ -89,9 +89,9 @@ function describe (film) {
   const h = hero.querySelector('h1')
   h.textContent = film.title
   h.className = film.title.length > 24 ? 'long' : ''
-  hero.querySelector('.meta').textContent = [film.year, minutes(film.seconds), film.director].join('  ·  ')
+  hero.querySelector('.meta').textContent = [film.year, minutes(film.seconds), film.director, film.rating && film.rating.toFixed(1) + ' / 10'].filter(Boolean).join('  ·  ')
   hero.querySelector('.logline').textContent = film.logline
-  hero.querySelector('.credit').textContent = `${film.height}p  ·  ${size(film.bytes)}  ·  ${film.shelves.includes('open') ? 'Creative Commons' : 'Public domain in the US'}  ·  ${film.page.split('/')[2]}`
+  hero.querySelector('.credit').textContent = (film.cast && film.cast.length ? `With ${film.cast.join(', ')}\n` : '') + `${film.height}p  ·  ${size(film.bytes)}  ·  ${film.shelves.includes('open') ? 'Creative Commons' : 'Public domain in the US'}  ·  ${film.page.split('/')[2]}`
   clearTimeout(backdropTimer)
   backdropTimer = setTimeout(() => backdrop(film), 220) // not for every poster flown past
 }

@@ -1,6 +1,7 @@
 'use strict'
 // Entry point on the TV: webOS starts this when the app calls
 // luna://com.lgpopcorn.app.service/start
+require('./node8')
 const Service = require('webos-service') // provided by the TV
 const pkg = require('./package.json')
 const { Engine } = require('./engine')

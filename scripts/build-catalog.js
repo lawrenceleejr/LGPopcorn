@@ -5,6 +5,9 @@
 //   npm run catalog            build everything (network responses cached in .cache/)
 //   npm run catalog -- --fresh ignore the cache, refresh popularity
 //
+// Set TMDB_TOKEN (a free "API Read Access Token" from themoviedb.org) to take
+// posters, backdrops, cast and ratings from TMDB, falling back to the rest.
+//
 // Needs Node 20+ and ffmpeg. Films come from the Internet Archive or
 // webtorrent.io, posters from Wikimedia Commons (via Wikidata), and stills are
 // frames grabbed from the films themselves.
@@ -30,12 +33,12 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 const slug = s => s.normalize('NFD').replace(/[^\w\s-]/g, '').trim().toLowerCase().replace(/[\s_]+/g, '-')
 const norm = s => slug(String(s)).replace(/^(the|a|an)-/, '').replace(/-/g, '')
 
-async function get (url, type = 'json') {
+async function get (url, type = 'json', headers = {}) {
   const file = path.join(CACHE, crypto.createHash('sha1').update(url).digest('hex'))
   if (FRESH || !fs.existsSync(file)) {
     for (let attempt = 0; ; attempt++) {
       try {
-        const res = await fetch(url, { headers: UA, signal: AbortSignal.timeout(30000) })
+        const res = await fetch(url, { headers: { ...UA, ...headers }, signal: AbortSignal.timeout(30000) })
         if (!res.ok) {
           const wait = Math.min(60, +res.headers.get('retry-after') || 0)
           await sleep(wait * 1000)
@@ -188,6 +191,33 @@ async function commons (file) {
   }
 }
 
+const TMDB = process.env.TMDB_API_URL || 'https://api.themoviedb.org/3'
+const TMDB_IMG = 'https://image.tmdb.org/t/p/'
+
+/** Artwork, cast and rating from TMDB, or null without a token or a match. */
+async function tmdb (film) {
+  if (!process.env.TMDB_TOKEN) return null
+  const ask = p => get(TMDB + p, 'json', { authorization: 'Bearer ' + process.env.TMDB_TOKEN })
+  try {
+    const found = await ask('/search/movie?query=' + encodeURIComponent(film.title))
+    // Remakes share titles, so insist on the year as well.
+    const hit = found.results.find(r => [r.title, r.original_title].some(t => norm(t) === norm(film.title)) &&
+      Math.abs(parseInt(r.release_date) - film.year) <= 1)
+    if (!hit) return null
+    const m = await ask(`/movie/${hit.id}?append_to_response=credits`)
+    return {
+      page: 'https://www.themoviedb.org/movie/' + m.id,
+      poster: m.poster_path && TMDB_IMG + 'w500' + m.poster_path,
+      backdrop: m.backdrop_path && TMDB_IMG + 'w1280' + m.backdrop_path,
+      cast: m.credits.cast.slice(0, 3).map(c => c.name),
+      rating: m.vote_count >= 20 ? Math.round(m.vote_average * 10) / 10 : undefined
+    }
+  } catch (err) {
+    if (err.status === 401) throw new Error('TMDB rejected TMDB_TOKEN')
+    return null
+  }
+}
+
 async function build (film, facts) {
   const o = overrides[film.id] || {}
   try {
@@ -199,17 +229,21 @@ async function build (film, facts) {
     } else src = await archiveSource(film, facts)
     if (!src) throw new Error('no usable upload found')
 
+    const extra = await tmdb(film)
     const posterFile = o.poster || facts.poster
-    if (!posterFile) throw new Error('no poster')
-    const art = await commons(posterFile)
+    if (!posterFile && !(extra && extra.poster)) throw new Error('no poster')
+    const art = extra && extra.poster ? { url: extra.poster, page: extra.page, license: 'TMDB' } : await commons(posterFile)
     const tmp = path.join(CACHE, film.id + '.img')
-    fs.writeFileSync(tmp, await wikimedia(art.url, 'buffer'))
+    fs.writeFileSync(tmp, await (art.license === 'TMDB' ? get : wikimedia)(art.url, 'buffer'))
     await run('ffmpeg', ['-v', 'error', '-y', '-i', tmp, '-vf', 'scale=400:600:force_original_aspect_ratio=increase,crop=400:600', '-frames:v', '1', '-q:v', '4', `${OUT}/posters/${film.id}.jpg`])
 
     const at = o.still || Math.round(src.seconds * 0.35)
     const stillOut = `${OUT}/stills/${film.id}.jpg`
     const mark = path.join(CACHE, `${film.id}.${at}.still`)
-    if (FRESH || !fs.existsSync(mark) || !fs.existsSync(stillOut)) {
+    if (extra && extra.backdrop) {
+      fs.writeFileSync(stillOut, await get(extra.backdrop, 'buffer'))
+      fs.rmSync(mark, { force: true })
+    } else if (FRESH || !fs.existsSync(mark) || !fs.existsSync(stillOut)) {
       await run('ffmpeg', ['-v', 'error', '-y', '-ss', String(at), '-i', src.still, '-vf',
         'thumbnail=60,crop=iw*0.94:ih*0.94,scale=1280:720:force_original_aspect_ratio=increase:flags=lanczos,crop=1280:720:(iw-1280)/2:(ih-720)/3',
         '-frames:v', '1', '-q:v', '5', stillOut])
@@ -225,6 +259,8 @@ async function build (film, facts) {
       bytes: src.bytes,
       popularity: src.popularity,
       page: src.page,
+      cast: extra ? extra.cast : undefined,
+      rating: extra ? extra.rating : undefined,
       art: { page: art.page, license: art.license, author: art.author }
     }
   } catch (err) {

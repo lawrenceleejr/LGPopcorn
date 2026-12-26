@@ -42,6 +42,9 @@ const noNative = {
   setup (build) {
     build.onResolve({ filter: /^(utp-native|bufferutil|utf-8-validate|fs-native-extensions)$/ }, a => ({ path: a.path, namespace: 'absent' }))
     build.onLoad({ filter: /.*/, namespace: 'absent' }, () => ({ contents: 'throw new Error("native module not available")' }))
+    // Only used for IP blocklists, which we do not set, and it needs BigInt (Node 10.4).
+    build.onResolve({ filter: /^load-ip-set$/ }, a => ({ path: a.path, namespace: 'unused' }))
+    build.onLoad({ filter: /.*/, namespace: 'unused' }, () => ({ contents: 'module.exports = (list, opts, cb) => cb(new Error("blocklists are not supported"))' }))
   }
 }
 esbuild.build({
