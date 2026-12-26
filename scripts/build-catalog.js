@@ -272,7 +272,7 @@ async function build (film, facts) {
       }
     } catch (err) { console.error(`\n${film.title}: using a still, as the poster failed (${err.message.slice(0, 40)})`) }
     await run('ffmpeg', ['-v', 'error', '-y', '-i', art.still ? stillOut : image, '-vf', 'scale=400:600:force_original_aspect_ratio=increase,crop=400:600', '-frames:v', '1', '-q:v', '4', `${OUT}/posters/${film.id}.jpg`])
-    const titled = art.license === 'TMDB' || (!art.still && (o.poster || facts.poster))
+    const titled = art.license === 'TMDB' || (!art.still && (o.titled || o.poster || facts.poster))
 
     return {
       ...film,

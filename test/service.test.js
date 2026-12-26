@@ -46,6 +46,8 @@ test.before(async () => {
   const web = http.createServer((req, res) => {
     const name = req.url.split('/').pop()
     if (torrents[name]) return res.end(torrents[name])
+    if (req.url.startsWith('/dead/')) return req.socket.destroy()
+    if (req.url.startsWith('/stuck/')) return // accepts, never answers
     const m = /bytes=(\d+)-(\d+)/.exec(req.headers.range)
     const file = files().find(f => f.name === name)
     res.statusCode = 206
@@ -55,13 +57,14 @@ test.before(async () => {
   cleanup.push(() => { web.closeAllConnections(); web.close() })
   torrents['swarm.torrent'] = await make('swarm')
   torrents['webseed.torrent'] = await make('webseed', [`http://127.0.0.1:${webPort}/files/`])
+  torrents['troubled.torrent'] = await make('troubled', ['dead', 'stuck', 'files'].map(p => `http://127.0.0.1:${webPort}/${p}/`))
 
   const seeder = new WebTorrent({ dht: false, lsd: false, utp: false })
   cleanup.push(() => seeder.destroy())
   await new Promise(resolve => seeder.seed(files(), { name: 'swarm', announceList: [announce], pieceLength: MB, path: tmp + '/seed' }, resolve))
 
   const entry = id => ({ id, title: id, seconds: 600, bytes: SIZE, torrent: `http://127.0.0.1:${webPort}/${id}.torrent`, file: `${id}/film.mp4` })
-  const catalog = { shelves: [], films: [entry('swarm'), entry('webseed'), { ...entry('swarm'), id: 'missing', file: 'swarm/nope.mp4' }] }
+  const catalog = { shelves: [], films: [entry('swarm'), entry('webseed'), entry('troubled'), { ...entry('swarm'), id: 'missing', file: 'swarm/nope.mp4' }] }
   fs.writeFileSync(tmp + '/catalog.json', JSON.stringify(catalog))
   execFileSync(process.execPath, [path.join(__dirname, '../scripts/build.js')], { env: { ...process.env, CATALOG: tmp + '/catalog.json', OUT: tmp + '/dist' } })
 
@@ -134,6 +137,28 @@ test('falls back to web seeds when nobody is sharing', { timeout: 30000 }, async
   const s = await api('status')
   assert.equal(s.peers, 0)
   assert.equal(s.webseeds, 1)
+})
+
+test('keeps playing when some sources are dead or stuck', { timeout: 60000 }, async () => {
+  await api('play/troubled')
+  const ac = new AbortController()
+  const res = await fetch(`${base}/stream/troubled`, { signal: ac.signal })
+  let got = 0
+  let last = Date.now()
+  let longest = 0
+  const hash = crypto.createHash('md5')
+  for await (const chunk of res.body) {
+    longest = Math.max(longest, Date.now() - last)
+    last = Date.now()
+    hash.update(chunk.subarray(0, 40 * MB - got))
+    got += chunk.length
+    if (got >= 40 * MB) break
+  }
+  ac.abort()
+  assert.equal(hash.digest('hex'), md5(film.slice(0, 40 * MB)))
+  console.log(`longest wait ${longest} ms`)
+  assert.ok(longest < 12000, `playback waited ${longest} ms`)
+  assert.equal((await api('status')).webseeds, 2, 'the dead seed was dropped')
 })
 
 test('refuses bad requests without falling over', { timeout: 30000 }, async () => {

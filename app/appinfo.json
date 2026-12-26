@@ -10,5 +10,6 @@
   "splashBackground": "splash.png",
   "bgColor": "#0c0d12",
   "resolution": "1920x1080",
-  "disableBackHistoryAPI": true
+  "disableBackHistoryAPI": true,
+  "requiredACG": ["activity.operation"]
 }

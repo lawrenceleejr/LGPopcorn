@@ -10,6 +10,9 @@ const Piece = require('torrent-piece')
 
 const DEFAULT_BUDGET = 96 * 1024 * 1024
 const AHEAD_SHARE = 0.7 // of the budget; the rest is what you can rewind into
+const START_AHEAD = 4 * 1024 * 1024 // look-ahead at a new position, before anything arrives
+const PATIENCE = 4000 // ms to wait for a needed piece before asking someone else too
+const STRIKES = 4 // failures in a row before a web seed is dropped
 
 /** abstract-chunk-store holding verified pieces in RAM. */
 class WindowStore {
@@ -104,9 +107,15 @@ class StreamWindow {
     this.head = this.first // the playhead's piece, remembered between requests
     this.selected = []
     this.scheduled = false
+    this.arrived = 0 // pieces since the last jump
+    this.anyGood = false // has any source delivered anything?
+    this.stuck = null // { piece, since } while a reader waits
 
+    torrent.wires.forEach(w => this.watch(w))
+    torrent.on('wire', w => this.watch(w))
     torrent.deselect(0, torrent.pieces.length - 1, false)
     store.onput = () => {
+      this.arrived++
       this.readers.slice().forEach(r => r.pump())
       this.schedule()
     }
@@ -123,7 +132,9 @@ class StreamWindow {
   advanced (reader) {
     this.readers = [reader].concat(this.readers.filter(r => r !== reader))
     this.latest = reader // kept after it closes, for delivered()
-    this.head = Math.min(reader.piece, this.last)
+    const head = Math.min(reader.piece, this.last)
+    if (head !== this.head && head !== this.head + 1) this.arrived = 0
+    this.head = head
     this.schedule()
   }
 
@@ -140,7 +151,12 @@ class StreamWindow {
 
   /** Piece ranges we want: the full window at the playhead, a sliver elsewhere. */
   ranges () {
-    const out = [[this.head, Math.min(this.last, this.head + this.ahead - 1)]]
+    // Start narrow after a jump and widen as pieces land. WebTorrent has each
+    // new source fetch the far end of the range first, so a wide one would send
+    // everybody off to fetch pieces the viewer does not need yet.
+    const start = Math.max(3, Math.ceil(START_AHEAD / this.pieceLength))
+    const ahead = Math.min(this.ahead, start + 2 * this.arrived)
+    const out = [[this.head, Math.min(this.last, this.head + ahead - 1)]]
     // Players open side connections to read an index at the end of the file.
     this.readers.slice(0, 3).forEach(r => {
       if (r.piece <= this.last && r.piece !== this.head) out.push([r.piece, Math.min(this.last, r.piece + 1)])
@@ -189,6 +205,39 @@ class StreamWindow {
     t._reservations[i] = []
     t.bitfield.set(i, false)
     this.file.done = false
+  }
+
+  /** Drop web seeds that only fail; each failure costs that piece ten seconds. */
+  watch (wire) {
+    if (wire.type !== 'webSeed') { wire.on('piece', () => { this.anyGood = true }); return }
+    let strikes = 0
+    let good = false
+    wire.on('piece', () => { strikes = 0; good = this.anyGood = true })
+    wire.lt_donthave.on('donthave', () => {
+      // Never the last hope: if nothing has worked yet, it may be our network.
+      if (++strikes >= STRIKES && !good && this.anyGood) wire.destroy()
+    })
+  }
+
+  /** Called every second: if playback is waiting on a piece, ask around for it. */
+  hurry () {
+    const t = this.torrent
+    const reader = this.readers.find(r => r.waiting)
+    const index = reader && reader.piece
+    if (!reader || this.store.pieces.has(index) || t.destroyed) { this.stuck = null; return }
+    if (!this.stuck || this.stuck.piece !== index) { this.stuck = { piece: index, since: Date.now() }; return }
+    if (Date.now() - this.stuck.since < PATIENCE) return
+    this.stuck.since = Date.now()
+
+    const piece = t.pieces[index]
+    if (!piece || !piece.init()) return // arrived, being verified
+    // Put blocks somebody is sitting on back up for grabs. Whoever answers first
+    // wins; WebTorrent ignores the other copy.
+    piece._cancellations = []
+    for (let i = 0; i < Math.min(piece._reservations, piece._chunks); i++) if (!piece.get(i)) piece._cancellations.push(i)
+    // Web seeds that failed it once may be asked again without the usual pause.
+    t.wires.forEach(w => { if (w.type === 'webSeed') w.peerPieces.set(index, true) })
+    t._update()
   }
 
   /** Contiguous bytes ready to play from the playhead. */

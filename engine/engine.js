@@ -116,6 +116,7 @@ class Engine {
   tick () {
     const s = this.session
     if (!s) return
+    if (s.window) s.window.hurry()
     if (s.torrent) {
       s.history.push(Math.round(s.torrent.downloadSpeed))
       if (s.history.length > HISTORY) s.history.shift()

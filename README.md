@@ -92,7 +92,8 @@ Only do this on a network you trust; the engine has no password.
 Add a line to `catalog/films.tsv` and run `npm run catalog` (needs ffmpeg). It
 finds the best MP4 on the Internet Archive, checks that the file is really in
 the torrent, and fetches the poster and a still. `catalog/overrides.json` pins a
-particular upload, torrent, poster, or second to take the still from.
+particular upload, torrent, poster, or second to take the still from, and marks
+art that already shows the title (`"titled": true`).
 `npm run catalog -- --fresh` also refreshes *Popular This Month*, which is
 ordered by Internet Archive downloads.
 

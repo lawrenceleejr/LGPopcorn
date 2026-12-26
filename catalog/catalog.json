@@ -72,9 +72,9 @@
     "the-general",
     "charade",
     "a-bucket-of-blood",
+    "the-gold-rush",
     "santa-claus-conquers-the-martians",
-    "safety-last",
-    "the-gold-rush"
+    "safety-last"
    ]
   },
   {
@@ -105,14 +105,14 @@
     "sherlock-jr",
     "the-general",
     "the-cabinet-of-dr-caligari",
+    "the-gold-rush",
     "a-trip-to-the-moon",
     "the-phantom-of-the-opera",
     "safety-last",
     "battleship-potemkin",
     "sunrise-a-song-of-two-humans",
     "the-passion-of-joan-of-arc",
-    "the-lost-world",
-    "the-gold-rush"
+    "the-lost-world"
    ]
   },
   {
@@ -120,6 +120,7 @@
    "films": [
     "elephants-dream",
     "tears-of-steel",
+    "sita-sings-the-blues",
     "big-buck-bunny",
     "sintel",
     "cosmos-laundromat"
@@ -210,7 +211,6 @@
    "bytes": 518506661,
    "popularity": 18149,
    "page": "https://archive.org/details/CarnivalofSouls",
-   "photo": true,
    "art": {
     "page": "https://commons.wikimedia.org/wiki/File:Carnival_of_Souls_(1962_pressbook_cover).jpg",
     "license": "Public domain",
@@ -439,7 +439,6 @@
    "bytes": 1046447923,
    "popularity": 7379,
    "page": "https://archive.org/details/teenagers_from_outerspace",
-   "photo": true,
    "art": {
     "page": "https://commons.wikimedia.org/wiki/File:Teenagersouterspace.jpg",
     "license": "Public domain",
@@ -466,6 +465,28 @@
     "page": "https://commons.wikimedia.org/wiki/File:Poster_-_White_Zombie_01_Crisco_restoration.jpg",
     "license": "Public domain",
     "author": "Poster_-_White_Zombie_01.jpg: Unknown, possibly employee(s) of United Artists de"
+   }
+  },
+  {
+   "id": "sita-sings-the-blues",
+   "title": "Sita Sings the Blues",
+   "year": 2008,
+   "director": "Nina Paley",
+   "shelves": [
+    "open"
+   ],
+   "logline": "An ancient epic and a modern breakup, set to 1920s jazz.",
+   "seconds": 4891,
+   "height": 720,
+   "torrent": "https://archive.org/download/Sita_Sings_the_Blues/Sita_Sings_the_Blues_archive.torrent",
+   "file": "Sita_Sings_the_Blues/Sita_Sings_the_Blues_720p.mp4",
+   "bytes": 2594195433,
+   "popularity": 7153,
+   "page": "https://archive.org/details/Sita_Sings_the_Blues",
+   "art": {
+    "page": "https://commons.wikimedia.org/wiki/File:Sita_STB_Poster_Agni_A2.png",
+    "license": "CC BY-SA 3.0",
+    "author": "Nina Paley"
    }
   },
   {
@@ -573,9 +594,10 @@
    "bytes": 769066604,
    "popularity": 5580,
    "page": "https://archive.org/details/meet_john_doe",
-   "photo": true,
    "art": {
-    "page": "https://archive.org/details/meet_john_doe"
+    "page": "https://commons.wikimedia.org/wiki/File:Poster_-_Meet_John_Doe_01.jpg",
+    "license": "Public domain",
+    "author": "Employee(s) of Warner Bros."
    }
   },
   {
@@ -729,7 +751,6 @@
    "bytes": 574390206,
    "popularity": 3266,
    "page": "https://archive.org/details/Nosferatu1922",
-   "photo": true,
    "art": {
     "page": "https://commons.wikimedia.org/wiki/File:Wismar_Markt_Nosferatu_01_(cropped).jpg",
     "license": "CC0",
@@ -917,6 +938,28 @@
     "page": "https://commons.wikimedia.org/wiki/File:CABINETOFDRCALIGARI-poster.jpg",
     "license": "Public domain",
     "author": "Unknown authorUnknown author"
+   }
+  },
+  {
+   "id": "the-gold-rush",
+   "title": "The Gold Rush",
+   "year": 1925,
+   "director": "Charlie Chaplin",
+   "shelves": [
+    "comedy",
+    "silent"
+   ],
+   "logline": "A lone prospector looks for gold, dinner, and company in the Klondike.",
+   "seconds": 5195,
+   "height": 480,
+   "torrent": "https://archive.org/download/the-gold-rush-film-1925/the-gold-rush-film-1925_archive.torrent",
+   "file": "the-gold-rush-film-1925/The-Gold-Rush-1925.mp4",
+   "bytes": 457641337,
+   "popularity": 1760,
+   "page": "https://archive.org/details/the-gold-rush-film-1925",
+   "photo": true,
+   "art": {
+    "page": "https://archive.org/details/the-gold-rush-film-1925"
    }
   },
   {
@@ -1186,7 +1229,6 @@
    "bytes": 972155540,
    "popularity": 360,
    "page": "https://archive.org/details/the-passion-of-joan-of-arc",
-   "photo": true,
    "art": {
     "page": "https://commons.wikimedia.org/wiki/File:Passion_of_Joan_of_Arc_movie_poster.jpg",
     "license": "Public domain",
@@ -1262,28 +1304,6 @@
    }
   },
   {
-   "id": "the-gold-rush",
-   "title": "The Gold Rush",
-   "year": 1925,
-   "director": "Charlie Chaplin",
-   "shelves": [
-    "comedy",
-    "silent"
-   ],
-   "logline": "A lone prospector looks for gold, dinner, and company in the Klondike.",
-   "seconds": 85,
-   "height": 1080,
-   "torrent": "https://archive.org/download/turner_video_108180/turner_video_108180_archive.torrent",
-   "file": "turner_video_108180/108180.ia.mp4",
-   "bytes": 82950308,
-   "popularity": 70,
-   "page": "https://archive.org/details/turner_video_108180",
-   "photo": true,
-   "art": {
-    "page": "https://archive.org/details/turner_video_108180"
-   }
-  },
-  {
    "id": "big-buck-bunny",
    "title": "Big Buck Bunny",
    "year": 2008,
@@ -1343,9 +1363,10 @@
    "bytes": 220087570,
    "popularity": 0,
    "page": "https://gooseberry.blender.org/",
-   "photo": true,
    "art": {
-    "page": "https://gooseberry.blender.org/"
+    "page": "https://commons.wikimedia.org/wiki/File:CosmosLaundromatPoster.jpg",
+    "license": "CC BY 4.0",
+    "author": "Andy Goralczyk and the Blender Foundation"
    }
   }
  ]
