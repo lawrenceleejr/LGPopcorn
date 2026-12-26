@@ -196,7 +196,7 @@ class StreamWindow {
     }
   }
 
-  /** Drop a piece and tell WebTorrent we no longer have it. */
+  /** Drop a piece, and let WebTorrent and our peers know. */
   forget (i) {
     const t = this.torrent
     if (!t.bitfield.get(i)) return // stored but not marked yet; next time
@@ -205,6 +205,8 @@ class StreamWindow {
     t._reservations[i] = []
     t.bitfield.set(i, false)
     this.file.done = false
+    // Peers that understand it stop asking us; web seeds are not listening.
+    t.wires.forEach(w => { if (w.type !== 'webSeed' && w.lt_donthave) w.lt_donthave.donthave(i) })
   }
 
   /** Drop web seeds that only fail; each failure costs that piece ten seconds. */

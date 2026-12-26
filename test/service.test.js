@@ -100,7 +100,8 @@ test('streams a whole film in order, within the memory budget', { timeout: 60000
       assert.ok(s.peers >= 1, 'has a peer')
       // Nothing may be fetched beyond the look-ahead, wherever we are.
       const furthest = Math.max(...s.held.map(r => r[1])) * SIZE
-      assert.ok(furthest - got <= 70 * MB, `fetched ${Math.round((furthest - got) / MB)} MB ahead`)
+      // (67 MB, plus what is in flight between the engine and us.)
+      assert.ok(furthest - got <= 75 * MB, `fetched ${Math.round((furthest - got) / MB)} MB ahead`)
     }
   }
   assert.equal(got, SIZE)
@@ -134,12 +135,16 @@ test('survives a burst of abandoned seeks', { timeout: 30000 }, async () => {
 test('falls back to web seeds when nobody is sharing', { timeout: 30000 }, async () => {
   await api('play/webseed')
   assert.equal(md5(await range(0, 8 * MB, 'webseed')), md5(film.slice(0, 8 * MB + 1)))
-  const s = await api('status')
-  assert.equal(s.peers, 0)
-  assert.equal(s.webseeds, 1)
+  // The tracker hands us our own address; we must not become our own peer.
+  for (let i = 0; i < 20; i++) {
+    const s = await api('status')
+    assert.equal(s.peers, 0)
+    assert.equal(s.webseeds, 1)
+    await new Promise(resolve => setTimeout(resolve, 100))
+  }
 })
 
-test('keeps playing when some sources are dead or stuck', { timeout: 60000 }, async () => {
+test('keeps playing when some sources are dead or stuck', { timeout: 60000 }, async t => {
   await api('play/troubled')
   const ac = new AbortController()
   const res = await fetch(`${base}/stream/troubled`, { signal: ac.signal })
@@ -147,6 +152,10 @@ test('keeps playing when some sources are dead or stuck', { timeout: 60000 }, as
   let last = Date.now()
   let longest = 0
   const hash = crypto.createHash('md5')
+  const alarm = setInterval(async () => {
+    if (Date.now() - last > 15000) { console.log('stalled at', got, JSON.stringify(await api('status'))); ac.abort() }
+  }, 1000)
+  t.after(() => clearInterval(alarm))
   for await (const chunk of res.body) {
     longest = Math.max(longest, Date.now() - last)
     last = Date.now()

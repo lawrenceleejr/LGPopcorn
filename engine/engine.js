@@ -81,6 +81,9 @@ class Engine {
       torrent = this.client.add(buf, { store: Store, storeCacheSlots: 0, strategy: 'sequential' })
     } catch (err) { return this.fail(session, err.message) }
     session.torrent = torrent
+    // WebTorrent refuses connections to itself by comparing this, but never sets
+    // it. Unset, we become our own peer and wait on ourselves for dropped pieces.
+    torrent.peerId = this.client.peerId
     torrent.on('error', err => this.fail(session, err.message || String(err)))
     torrent.on('warning', () => {}) // a tracker being down is routine
     torrent.on('ready', () => {
