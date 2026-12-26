@@ -6,6 +6,8 @@ const stream = require('stream')
 if (typeof globalThis === 'undefined') global.globalThis = global
 if (!global.queueMicrotask) global.queueMicrotask = fn => { Promise.resolve().then(fn).catch(err => setImmediate(() => { throw err })) }
 if (!global.TextEncoder) { global.TextEncoder = util.TextEncoder; global.TextDecoder = util.TextDecoder }
+if (!util.formatWithOptions) util.formatWithOptions = (opts, ...args) => util.format(...args)
+if (!global.URL) { global.URL = require('url').URL; global.URLSearchParams = require('url').URLSearchParams }
 if (!Symbol.asyncIterator) Symbol.asyncIterator = Symbol.for('Symbol.asyncIterator')
 if (!Array.prototype.flat) {
   Object.defineProperty(Array.prototype, 'flat', { configurable: true, writable: true, value: function () { return [].concat.apply([], this) } })
