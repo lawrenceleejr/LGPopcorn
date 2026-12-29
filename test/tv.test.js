@@ -104,6 +104,15 @@ test('says why when the TV refuses', { timeout: 60000 }, async t => {
   await assert.rejects(check(tv), /Service does not exist/)
 })
 
+test('names the port to open when the TV cannot reach this computer', { timeout: 60000 }, async t => {
+  const { dir, ipk, tv } = await fakeTv(t, 'curl')
+  const curl = path.join(dir, 'bin', 'curl')
+  fs.unlinkSync(curl)
+  fs.writeFileSync(curl, '#!/bin/sh\necho "curl: (28) Connection timed out" >&2; exit 28\n', { mode: 0o755 })
+  await assert.rejects(install(tv, ipk, quiet), /could not reach this computer at http:\/\/127\.0\.0\.1:\d+\/.*Allow incoming TCP port \d+[^]*timed out/)
+  assert.ok(!fs.existsSync(path.join(dir, 'calls')), 'nothing is installed')
+})
+
 test('explains an unreachable TV, a login prompt and a missing package', { timeout: 60000 }, async t => {
   const login = net.createServer(s => { s.on('error', quiet); s.write('webOS TV\r\nlogin: ') })
   const port = await new Promise(resolve => login.listen(0, '127.0.0.1', () => resolve(login.address().port)))
