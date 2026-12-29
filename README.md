@@ -9,29 +9,58 @@ webtorrent.io. Copyright differs by country, so check yours.
 
 ## Install it on your TV
 
-You need a TV from 2020 or later (webOS TV 5+), and Node.js 20+ on a computer on
-the same network.
+You need a rooted TV on webOS 5 or later (2020 and up), and Node.js 20+ on a
+computer on the same network.
 
-1. On the TV, install **Developer Mode** from the LG app store, sign in with a
-   free [LG developer account](https://webostv.developer.lge.com/), and turn on
-   Dev Mode Status. The TV restarts.
-2. On the computer:
+1. **Root the TV** with [manifestbro](https://github.com/slatinsky/manifestbro),
+   which covers webOS 5.3 to 11.2 and links tools for some others. It installs
+   Homebrew Channel, which gives the TV a telnet root shell. As its README
+   advises, turn on *Block system updates* in Homebrew Channel: an update can
+   take root away.
+2. **Install**, with your TV's address:
 
    ```sh
    npm install
-   npx ares-setup-device            # add the TV: its IP address, port 9922, user prisoner
+   npm run package
+   npm run tv 192.168.1.50
    ```
 
-3. In the TV's Developer Mode app press **Key Server**, then:
+The last command copies the app over, installs it, opens it on the TV, and
+checks that the torrent engine started. Run the last two again to update.
 
-   ```sh
-   npx ares-novacom --device tv --getkey     # asks for the passphrase on the TV
-   npm run package                           # writes dist/com.lgpopcorn.app_0.1.0_all.ipk
-   npx ares-install --device tv dist/*.ipk
-   ```
+```sh
+npm run tv 192.168.1.50 check     # is the engine running?
+npm run tv 192.168.1.50 remove    # uninstall
+```
 
-Developer Mode runs on a timer. Press **Extend** in its app now and then: if the
-time runs out, the TV removes apps installed this way and you install again.
+The TV downloads the package from your computer on TCP port 50000, the port
+manifestbro uses too, so let it through your firewall.
+
+Homebrew Channel's telnet has no password: anyone on your network can control
+the TV through it. Turn it off in Homebrew Channel's settings when you are done,
+and on again to update.
+
+### By hand
+
+`npm run tv` does this. From the folder with the `.ipk`, run
+`python3 -m http.server 50000`, then `telnet` to the TV and:
+
+```sh
+mkdir -p /media/developer/temp && cd /media/developer/temp
+curl -fo lgpopcorn.ipk http://192.168.1.10:50000/com.lgpopcorn.app_0.1.0_all.ipk
+luna-send-pub -i 'luna://com.webos.appInstallService/dev/install' \
+  '{"id":"com.ares.defaultName","ipkUrl":"/media/developer/temp/lgpopcorn.ipk","subscribe":true}'
+# Ctrl-C once it says "installed"
+rm lgpopcorn.ipk
+```
+
+### Without root
+
+LG's own [Developer Mode](https://webostv.developer.lge.com/) works too: turn it
+on in its app, add the TV with `npx ares-setup-device` and
+`npx ares-novacom --device tv --getkey`, then
+`npx ares-install --device tv dist/*.ipk`. It runs on a timer, and the TV
+removes the app when the time runs out, so press **Extend** now and then.
 
 ## Remote control
 
@@ -75,6 +104,8 @@ npm start                       # the app at http://127.0.0.1:8787, engine inclu
 npm test                        # streams through a local swarm, then drives the app in Chromium
 NODE_BIN=/path/to/node8 npm test   # run the service under a TV's Node version
 ```
+
+The installer's test needs `busybox-static`, for its telnet server.
 
 Every key press must be visibly answered within 50 ms, even when posters, the
 engine and peers have yet to respond. `test/latency.test.js` measures it, from

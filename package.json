@@ -7,6 +7,7 @@
     "catalog": "node scripts/build-catalog.js",
     "build": "node scripts/build.js",
     "package": "node scripts/build.js && ares-package dist/app dist/service --outdir dist",
+    "tv": "node scripts/tv.js",
     "start": "node scripts/build.js && node engine/cli.js",
     "test": "node --test \"test/*.test.js\""
   },
