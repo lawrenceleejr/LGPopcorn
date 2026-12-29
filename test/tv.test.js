@@ -87,8 +87,11 @@ for (const downloader of ['curl', 'wget']) {
     assert.match(calls().pop(), /dev\/remove \{"subscribe":true,"id":"com\.lgpopcorn\.app"\}$/)
 
     // The subscription must not be left running on the TV.
-    const pid = +fs.readFileSync(path.join(dir, 'pid'), 'utf8')
-    assert.throws(() => process.kill(pid, 0), { code: 'ESRCH' })
+    // (Z is dead too: a container's init may never collect it.)
+    const pid = fs.readFileSync(path.join(dir, 'pid'), 'utf8').trim()
+    let state = 'gone'
+    try { state = fs.readFileSync(`/proc/${pid}/stat`, 'utf8').split(') ')[1][0] } catch (err) {}
+    assert.match(state, /^(gone|Z)$/)
   })
 }
 
